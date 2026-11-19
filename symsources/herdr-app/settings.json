@@ -1,0 +1,15 @@
+{
+  "option_as_alt": "auto",
+  "zoom": 1.0,
+  "theme": "catppuccin-frappe",
+  "sounds": {
+    "enabled": true
+  },
+  "font": "Ellograph CF Fixed Pitch",
+  "font_weight": 200,
+  "font_ligatures": false,
+  "terminal_line_height": 1.0,
+  "terminal_cell_width": 1.0,
+  "terminal_scroll_speed": 1.0,
+  "minimum_contrast": 1.0
+}

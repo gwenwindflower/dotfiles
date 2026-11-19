@@ -40,4 +40,5 @@ plugins/
 # Darwin-only configs (excluded on Linux)
 private_dot_config/kitty/
 private_dot_config/private_karabiner/
+.config/herdr-app/
 {{ end }}

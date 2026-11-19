@@ -45,6 +45,7 @@ private_dot_config/               # → ~/.config/
   lsd/, macchina/                 #   ls replacement, system info
   marimo/, spotify-player/        #   Python notebooks, Spotify TUI
   herdr/                          #   Herdr config (symlinked), plugins are not included in chezmoi as they can be installed idempotently via herdr
+  herdr-app/                      #   Darwin-only Herdr desktop app: keys.json + themes/ copied, settings.json symlinked
   worktrunk/                      #   Worktrunk config
 
 dot_claude/                       # → ~/.claude/
@@ -73,6 +74,7 @@ symsources/uv/                    # .python-version
 symsources/aube/                  # config.toml
 symsources/amoxide/               # config.toml, profiles.toml
 symsources/herdr/                 # config.toml
+symsources/herdr-app/             # settings.json
 symsources/worktrunk/             # config.toml
 symsources/git/                   # gitconfig (root config; [include]s pull fragments from ~/.config/git/)
 symsources/agents/                # skill-lock.json (gh skill install manifest)
@@ -124,6 +126,7 @@ chezmoi copies by default, which is the right call for almost everything — it 
 | `~/.config/amoxide/config.toml` | `amoxide` CLI edits aliases | `symsources/amoxide/` |
 | `~/.config/amoxide/profiles.toml` | `amoxide` CLI edits profiles | `symsources/amoxide/` |
 | `~/.config/herdr/config.toml` | `herdr` writes its own config | `symsources/herdr/` |
+| `~/.config/herdr-app/settings.json` | The Herdr app rewrites it from Settings and zoom keys | `symsources/herdr-app/` |
 | `~/.config/worktrunk/config.toml` | `wt` CLI edits its own config | `symsources/worktrunk/` |
 | `~/.config/git/config` | `git config --global` writes through to source | `symsources/git/` |
 | `~/.agents/.skill-lock.json` | `gh skill install` and `gh skill update` write it | `symsources/agents/` |
