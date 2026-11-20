@@ -60,6 +60,7 @@ Sessions usually run inside Herdr (`HERDR_ENV=1`), which lets you launch tools a
 - Start an agent in an idle shell pane with `herdr agent start <name> --kind <kind> --pane <pane-id>`, then hand it work with `herdr agent prompt <name> "<brief>"` as described in the workaround below. Keep Winnie's focus where it is.
 - Use Ctrl+Enter to submit prompts when controlling agents through Herdr; it is the most reliable submit binding. Cmd+Enter and Alt+Enter are also configured where supported.
 - Read IDs from JSON responses, and close only the panes and workspaces you created.
+- The Herdr desktop app (`herdr-app`, terminals from `hc`) is a separate program from the TUI. Before configuring or modding it, read `~/.local/share/chezmoi/docs/herdr-app.md`.
 
 **Workaround**: `herdr agent prompt` submits with a plain Enter, which the agents' keybindings treat as a newline because only mod+Enter submits. The brief lands in the composer unsent, and the agent sits idle. Follow every `agent prompt` with `herdr agent send-keys <name> ctrl+enter`, then wait with `herdr agent wait <name>`.
 

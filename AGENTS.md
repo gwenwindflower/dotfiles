@@ -45,7 +45,7 @@ private_dot_config/               # → ~/.config/
   lsd/, macchina/                 #   ls replacement, system info
   marimo/, spotify-player/        #   Python notebooks, Spotify TUI
   herdr/                          #   Herdr config (symlinked), plugins are not included in chezmoi as they can be installed idempotently via herdr
-  herdr-app/                      #   Darwin-only Herdr desktop app: keys.json + themes/ copied, settings.json symlinked
+  herdr-app/                      #   Darwin-only Herdr desktop app: keys.json, themes/, layouts/, mods/ copied (ours only), settings.json symlinked
   worktrunk/                      #   Worktrunk config
 
 dot_claude/                       # → ~/.claude/
@@ -302,6 +302,7 @@ chezmoi --dry-run --no-pager --verbose apply       # Dry run with detailed outpu
 
 - `docs/agent-config.md` — Semantic contract for Claude Code, Codex, and OpenCode configuration: sandbox access, approval policy, and agent guidance as three separate controls, plus the config surface map per platform and the permission-change loop that ends in `agency` (`.utils/docs/agency.md`). Read before changing any agent's settings
 - `docs/capabilities/` — One file per capability domain (workspace, network, development, git, delegation, context, integrations, session, interaction), each with expected behavior, safety boundary, per-platform implementation, and verification. Indexed by `docs/agent-config.md`
+- `docs/herdr-app.md` — Herdr desktop app config and modding: what chezmoi tracks, the mod workflow from `~/dev/herdr/mods/`, keys, layouts, themes, and `hc` basics. Read before configuring or modding the app
 - `docs/agent-commits.md` — Commit types and the `agents/<sub-scope>` and `<agent name>` scope convention for agent-facing changes
 - `.utils/AGENTS.md` — Internal Deno tooling sandbox, with a reference doc per tool under `.utils/docs/`
 - `~/.agents/skills/chezmoi/` (source: `skills/chezmoi/`) — Full chezmoi skill with deep reference docs on attributes, templates, scripts, hooks
