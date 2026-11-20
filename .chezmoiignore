@@ -41,4 +41,5 @@ plugins/
 private_dot_config/kitty/
 private_dot_config/private_karabiner/
 .config/herdr-app/
+.config/herdr-space-folders.json
 {{ end }}
