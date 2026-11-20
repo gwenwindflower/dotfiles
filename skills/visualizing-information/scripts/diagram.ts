@@ -1,6 +1,10 @@
 import { parseArgs } from "jsr:@std/cli@1/parse-args";
 import { checkD2, renderD2 } from "./d2.ts";
-import { type Diagnostic, DiagramError, formatDiagnostic } from "./diagnostic.ts";
+import {
+  type Diagnostic,
+  DiagramError,
+  formatDiagnostic,
+} from "./diagnostic.ts";
 import { checkMarkdown, checkSource, renderMermaid } from "./mermaid.ts";
 import type { RenderMode } from "./theme.ts";
 
@@ -10,7 +14,7 @@ const usage = `diagram.ts — check and render Mermaid and D2 in the diagram the
 
 Usage:
   diagram.ts check <file.mmd|file.md|file.d2>...
-  diagram.ts render <file.mmd|file.d2|-> [--lang mermaid|d2] [--mode auto|light|dark]
+  diagram.ts render <file.mmd|file.d2|-> [--lang mermaid|d2] [--mode auto|light|dark|field-ledger]
                     [-o out.svg] [-- d2 flags]
 
 check   Parses each .mmd or .d2 file, or every mermaid fence in a .md file.
@@ -21,13 +25,19 @@ render  Writes an SVG themed Catppuccin Frappe (dark) and Rose Pine Dawn (light)
         --mode auto (default) embeds both schemes for browsers; light or dark
         writes literal colors for rasterizers:
           diagram.ts render d.d2 --mode dark | rsvg-convert -z 2 -o d.png
+        field-ledger renders Mermaid on paper with typewriter labels.
         --lang is required for stdin and inferred from .mmd, .mermaid, or .d2.
 
 Permissions: --allow-read --allow-run=d2, plus --allow-write for -o.`;
 
-const langByExtension: Record<string, Lang> = { mmd: "mermaid", mermaid: "mermaid", d2: "d2" };
+const langByExtension: Record<string, Lang> = {
+  mmd: "mermaid",
+  mermaid: "mermaid",
+  d2: "d2",
+};
 
-const langOf = (path: string): Lang | undefined => langByExtension[path.split(".").pop() ?? ""];
+const langOf = (path: string): Lang | undefined =>
+  langByExtension[path.split(".").pop() ?? ""];
 
 async function check(path: string): Promise<Diagnostic[]> {
   const text = await Deno.readTextFile(path);
@@ -35,7 +45,9 @@ async function check(path: string): Promise<Diagnostic[]> {
   const lang = langOf(path);
   if (lang === "d2") return checkD2(text);
   if (lang === "mermaid") return checkSource(text);
-  throw new UsageError(`${path}: check reads .mmd, .mermaid, .d2, or .md files`);
+  throw new UsageError(
+    `${path}: check reads .mmd, .mermaid, .d2, or .md files`,
+  );
 }
 
 class UsageError extends Error {}
@@ -55,7 +67,9 @@ async function main(argv: string[]): Promise<number> {
   }
 
   if (command === "check") {
-    if (paths.length === 0) throw new UsageError("check needs at least one file");
+    if (paths.length === 0) {
+      throw new UsageError("check needs at least one file");
+    }
     let failed = 0;
     for (const path of paths) {
       const ds = await check(path);
@@ -68,8 +82,12 @@ async function main(argv: string[]): Promise<number> {
 
   if (command === "render") {
     const [input] = paths;
-    if (!input) throw new UsageError("render needs an input file, or - for stdin");
-    const lang = (args.lang ?? (input === "-" ? undefined : langOf(input))) as Lang | undefined;
+    if (!input) {
+      throw new UsageError("render needs an input file, or - for stdin");
+    }
+    const lang = (args.lang ?? (input === "-" ? undefined : langOf(input))) as
+      | Lang
+      | undefined;
     if (lang !== "mermaid" && lang !== "d2") {
       throw new UsageError(
         input === "-" || args.lang
@@ -77,19 +95,24 @@ async function main(argv: string[]): Promise<number> {
           : `${input}: can't infer the language; pass --lang mermaid or --lang d2`,
       );
     }
-    const mode = args.mode as RenderMode;
-    if (!["auto", "light", "dark"].includes(mode)) {
+    const mode = args.mode as RenderMode | "field-ledger";
+    if (mode !== "field-ledger" && !["auto", "light", "dark"].includes(mode)) {
       throw new UsageError("--mode must be auto, light, or dark");
     }
     const d2Args = args["--"] ?? [];
     if (lang === "mermaid" && d2Args.length) {
-      throw new UsageError("flags after -- go to d2 and don't apply to Mermaid");
+      throw new UsageError(
+        "flags after -- go to d2 and don't apply to Mermaid",
+      );
     }
     const source = input === "-"
       ? await new Response(Deno.stdin.readable).text()
       : await Deno.readTextFile(input);
     try {
-      const svg = lang === "d2"
+      if (mode === "field-ledger" && lang === "d2") {
+        throw new UsageError("field-ledger mode requires Mermaid input");
+      }
+      const svg = lang === "d2" && mode !== "field-ledger"
         ? await renderD2(source, { mode, args: d2Args })
         : renderMermaid(source, { mode });
       if (args.output) await Deno.writeTextFile(args.output, svg);
@@ -97,7 +120,9 @@ async function main(argv: string[]): Promise<number> {
       return 0;
     } catch (e) {
       if (!(e instanceof DiagramError)) throw e;
-      console.error(formatDiagnostic(input === "-" ? "<stdin>" : input, e.diagnostic));
+      console.error(
+        formatDiagnostic(input === "-" ? "<stdin>" : input, e.diagnostic),
+      );
       return 1;
     }
   }

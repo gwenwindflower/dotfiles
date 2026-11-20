@@ -1,6 +1,6 @@
 # JSON Canvas
 
-A `.canvas` file is a visual map in the vault, written to [JSON Canvas 1.0](https://jsoncanvas.org/spec/1.0/). Mermaid and D2 diagrams for docs belong to the `diagramming` skill.
+A `.canvas` file is a visual map in the vault, written to [JSON Canvas 1.0](https://jsoncanvas.org/spec/1.0/). Mermaid and D2 diagrams for docs belong to the `visualizing-information` skill.
 
 The file holds two optional top-level arrays, `nodes` and `edges`. Array order is z-order: the first node draws at the bottom.
 

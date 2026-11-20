@@ -9,6 +9,6 @@
   --trace: #813f43;
   background: var(--paper);
   color: var(--ink);
-  font-family: ui-monospace, "Courier New", monospace;
+  font-family: "PT Mono", "Courier New", monospace;
   font-variant-numeric: tabular-nums;
 }

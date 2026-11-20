@@ -91,15 +91,6 @@
       "installedAt": "2026-10-26T21:41:12Z",
       "updatedAt": "2026-11-17T04:26:40Z"
     },
-    "diagramming": {
-      "source": "gwenwindflower/dotfiles",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/gwenwindflower/dotfiles.git",
-      "skillPath": "skills/diagramming/SKILL.md",
-      "skillFolderHash": "6597bdea75e210a4800ab8a4b7d3adbc488fbe5b",
-      "installedAt": "2026-09-22T13:43:31Z",
-      "updatedAt": "2026-10-29T06:42:49Z"
-    },
     "fish-shell": {
       "source": "gwenwindflower/dotfiles",
       "sourceType": "github",
@@ -216,6 +207,15 @@
       "skillFolderHash": "3fb31feb381ffa6da061e31ad4357d410894505d",
       "installedAt": "2026-10-29T06:38:06Z",
       "updatedAt": "2026-10-29T06:38:06Z"
+    },
+    "visualizing-information": {
+      "source": "gwenwindflower/dotfiles",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/gwenwindflower/dotfiles.git",
+      "skillPath": "skills/visualizing-information/SKILL.md",
+      "skillFolderHash": "9306cdcbf18ec75a46e58934038ac5cf76bc763e",
+      "installedAt": "2026-09-22T13:43:31Z",
+      "updatedAt": "2026-10-29T06:42:49Z"
     },
     "work-journal": {
       "source": "gwenwindflower/dotfiles",

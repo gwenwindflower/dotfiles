@@ -1,8 +1,8 @@
 ---
-description: Information graphics - data visualization, Mermaid and D2 diagrams, visual storytelling, reusable chart and diagram styles, SVG and raster export.
-name: diagramming
+description: Design and critique data visualizations and Mermaid or D2 diagrams. Choose chart forms, clarify comparisons and system flows, apply shared styles, and render figures.
+name: visualizing-information
 ---
-# Information graphics
+# Visualizing information
 
 Write the sentence the reader should be able to say after seeing the figure. For a diagram, name the relationship and level of abstraction. For a chart, name the comparison and check that the data supports it.
 

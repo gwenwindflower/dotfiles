@@ -1,0 +1,10 @@
+flowchart TD
+  upload[Upload batch] --> check{Schema valid?}
+  check -->|Yes| stage[(Staging table)]
+  check -->|No| reject[Quarantine]
+  stage --> merge[Upsert by ID]
+  merge --> catalog[(Bird catalog)]
+  class check decision
+  class stage,catalog data
+  class merge process
+  class reject warn

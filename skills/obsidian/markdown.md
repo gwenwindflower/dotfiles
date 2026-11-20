@@ -153,4 +153,4 @@ $$
 
 ## Mermaid
 
-Obsidian renders fenced `mermaid` blocks. Adding `class NodeName internal-link;` makes a node link to the note with that name. Diagram style and format choice live in the `diagramming` skill.
+Obsidian renders fenced `mermaid` blocks. Adding `class NodeName internal-link;` makes a node link to the note with that name. Diagram style and format choice live in the `visualizing-information` skill.

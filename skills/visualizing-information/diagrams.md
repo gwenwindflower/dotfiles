@@ -16,7 +16,7 @@ Both languages export themed SVG, and every raster format comes from that SVG. P
 
 Both languages, every diagram:
 
-- Use the selected style’s semantic roles. The bundled diagram renderer uses [Frappe and Dawn](themes.md). For another style, follow its rendering instructions.
+- Use the selected style’s semantic roles. The bundled diagram renderer defaults to [Frappe and Dawn](themes.md). For another style, follow its rendering instructions.
 - Color reinforces meaning, never carries it alone; every explicit fill pairs with an explicit text color.
 - 12–16 nodes maximum — split rather than shrink, and mark truncation with an explicit `+N more` node.
 - Containers and subgraphs express real boundaries (ownership, deployment, trust), not decoration.
@@ -38,7 +38,7 @@ Both languages, every diagram:
 `scripts/diagram.ts` checks and renders both languages in the [theme](themes.md). Mermaid renders through pele; D2 through the `d2` CLI, with any flags after `--` passed to it.
 
 ```bash
-DIAGRAM=~/.agents/skills/diagramming/scripts/diagram.ts
+DIAGRAM=~/.agents/skills/visualizing-information/scripts/diagram.ts
 deno run --allow-read --allow-run=d2 "$DIAGRAM" check flow.mmd notes.md arch.d2
 deno run --allow-read --allow-run=d2 --allow-write=. "$DIAGRAM" render arch.d2 -o arch.svg -- --layout elk
 deno run --allow-read --allow-run=d2 "$DIAGRAM" render flow.mmd --mode light | rsvg-convert -z 2 -o flow.png
@@ -51,7 +51,7 @@ deno run --allow-read --allow-run=d2 "$DIAGRAM" render flow.mmd --mode light | r
 | `auto` (default) | Frappe, with a `prefers-color-scheme: light` block for Dawn | SVG viewed in a browser: docs sites, committed SVGs, Artifacts |
 | `light` (Dawn), `dark` (Frappe) | Literal colors only | Anything rasterized, and destinations that ignore CSS |
 
-The theme's semantic classes override the colors written in the source in every mode.
+For the Field ledger Mermaid palette, pass `--mode field-ledger`. The selected theme’s semantic classes override the colors written in the source in every mode.
 
 ## Rasterizing
 

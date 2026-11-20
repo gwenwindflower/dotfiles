@@ -71,7 +71,10 @@ Deno.test("semantic classes override classDef colors with the theme palette", ()
   assertMatch(dark, /\.pele-node\.accent[^{]*\{[^}]*stroke:#babbf1 !important/);
   assertMatch(dark, /\.pele-node\.data[^{]*\{[^}]*stroke:#8caaee !important/);
   const light = renderMermaid(flow, { mode: "light" });
-  assertMatch(light, /\.pele-node\.accent[^{]*\{[^}]*stroke:#907aa9 !important/);
+  assertMatch(
+    light,
+    /\.pele-node\.accent[^{]*\{[^}]*stroke:#907aa9 !important/,
+  );
   assertMatch(light, /\.pele-node\.data[^{]*\{[^}]*stroke:#56949f !important/);
 });
 
@@ -105,4 +108,11 @@ Deno.test("renderMermaid throws a DiagramError with the pele diagnostic for inva
     DiagramError,
   );
   assertEquals(e.diagnostic.code, "syntax");
+});
+
+Deno.test("field ledger renders on paper with typewriter labels and a lavender data node", () => {
+  const svg = renderMermaid(flow, { mode: "field-ledger" });
+  assertStringIncludes(svg, '<rect width="100%" height="100%" fill="#eeeee6"');
+  assertStringIncludes(svg, "Courier New");
+  assertMatch(svg, /\.pele-node\.data[^{]*\{fill:#d0c2db/);
 });

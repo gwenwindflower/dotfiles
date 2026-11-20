@@ -3,6 +3,8 @@ import { type Diagnostic, DiagramError } from "./diagnostic.ts";
 import { classRules, injectStyle, themeCss } from "./style.ts";
 import { type Palette, type RenderMode, theme } from "./theme.ts";
 
+import { ledger, ledgerFont } from "../styles/field-ledger/palette.ts";
+
 interface PeleErrorShape {
   code: string;
   line: number;
@@ -58,7 +60,9 @@ export function checkMarkdown(markdown: string): Diagnostic[] {
       });
       break;
     }
-    diagnostics.push(...checkSource(lines.slice(start + 1, end).join("\n"), start + 1));
+    diagnostics.push(
+      ...checkSource(lines.slice(start + 1, end).join("\n"), start + 1),
+    );
     i = end + 1;
   }
   return diagnostics;
@@ -68,16 +72,21 @@ const shapes = ["rect", "polygon", "path", "circle", "ellipse"];
 
 const peleSelectors = {
   shape: (cls: string) =>
-    shapes.flatMap((s) => [`.pele-node.${cls} > ${s}`, `.pele-cluster.${cls} > ${s}`]).join(","),
-  text: (cls: string) => `.pele-node.${cls} .pele-label,.pele-cluster.${cls} .pele-cluster-label`,
+    shapes.flatMap((
+      s,
+    ) => [`.pele-node.${cls} > ${s}`, `.pele-cluster.${cls} > ${s}`]).join(","),
+  text: (cls: string) =>
+    `.pele-node.${cls} .pele-label,.pele-cluster.${cls} .pele-cluster-label`,
 };
 
 function varBlock(palette: Palette): string {
-  const decls = Object.entries(palette.vars).map(([k, v]) => `--pele-${k}:${v}`).join(";");
+  const decls = Object.entries(palette.vars).map(([k, v]) => `--pele-${k}:${v}`)
+    .join(";");
   return `.pele{${decls};background:var(--pele-bg)}`;
 }
 
-const autoPaletteCss = (palette: Palette) => varBlock(palette) + classRules(palette, peleSelectors);
+const autoPaletteCss = (palette: Palette) =>
+  varBlock(palette) + classRules(palette, peleSelectors);
 
 const varRef = /var\(\s*(--[\w-]+)\s*(?:,\s*([^()]*?))?\s*\)/g;
 
@@ -90,7 +99,8 @@ function flatten(svg: string, palette: Palette): string {
     for (let pass = 0; pass < 8 && out.includes("var("); pass++) {
       out = out.replace(
         varRef,
-        (whole, name: string, fallback?: string) => known.get(name) ?? fallback?.trim() ?? whole,
+        (whole, name: string, fallback?: string) =>
+          known.get(name) ?? fallback?.trim() ?? whole,
       );
     }
     return out;
@@ -102,18 +112,25 @@ function flatten(svg: string, palette: Palette): string {
   }
   const flat = resolve(svg);
   const leftover = flat.match(varRef);
-  if (leftover) throw new Error(`unresolved CSS variables: ${[...new Set(leftover)].join(", ")}`);
+  if (leftover) {
+    throw new Error(
+      `unresolved CSS variables: ${[...new Set(leftover)].join(", ")}`,
+    );
+  }
   return flat;
 }
 
 const fontSize = 16;
 
 export interface MermaidRenderOptions {
-  mode: RenderMode;
+  mode: RenderMode | "field-ledger";
 }
 
-export function renderMermaid(source: string, { mode }: MermaidRenderOptions): string {
-  const { font } = theme;
+export function renderMermaid(
+  source: string,
+  { mode }: MermaidRenderOptions,
+): string {
+  const font = mode === "field-ledger" ? ledgerFont : theme.font;
   let svg: string;
   try {
     svg = render(source, { fontFamily: font, fontSize }).svg;
@@ -122,10 +139,14 @@ export function renderMermaid(source: string, { mode }: MermaidRenderOptions): s
     throw e;
   }
   if (mode === "auto") return injectStyle(svg, themeCss(mode, autoPaletteCss));
-  const palette = theme.modes[mode];
+  const palette = mode === "field-ledger" ? ledger : theme.modes[mode];
   const openEnd = svg.indexOf(">") + 1;
-  const head = svg.slice(0, openEnd - 1) + ` font-family="${font}" font-size="${fontSize}">`;
+  const head = svg.slice(0, openEnd - 1) +
+    ` font-family="${font}" font-size="${fontSize}">`;
   const bg = `<rect width="100%" height="100%" fill="${palette.vars.bg}"/>`;
   const css = classRules(palette, peleSelectors);
-  return flatten(head + bg + `<style>${css}</style>` + svg.slice(openEnd), palette);
+  return flatten(
+    head + bg + `<style>${css}</style>` + svg.slice(openEnd),
+    palette,
+  );
 }
