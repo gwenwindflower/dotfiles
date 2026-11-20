@@ -1,0 +1,14 @@
+.field-ledger {
+  --paper: #eeeee6;
+  --ink: #282923;
+  --muted: #57594e;
+  --grid: #d8d9cf;
+  --olive: #c4c6ac;
+  --clay: #d5b9a4;
+  --lavender: #d0c2db;
+  --trace: #813f43;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: ui-monospace, "Courier New", monospace;
+  font-variant-numeric: tabular-nums;
+}
