@@ -214,6 +214,7 @@ packages:
           - font-ibm-plex-sans
           - font-ibm-plex-serif
           - font-inter
+          - font-lucide
           - font-maple-mono
           - font-maple-mono-nf
           - font-mona-sans
