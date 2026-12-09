@@ -55,6 +55,18 @@ cmd = "! mise ls --current 2>&1 >/dev/null | grep -q 'not permitted'"
 # ── Codex profile: writes ─────────────────────────────────────────
 
 [[sandbox]]
+name = "Socket Firewall can open its update timestamp for writing"
+group = "writes"
+expect = "ok"
+cmd = 'p="$HOME/.local/share/mise/installs/npm-sfw/latest/node_modules/sfw/.sfw-cache/next-check" && test -f "$p" && : >> "$p"'
+
+[[sandbox]]
+name = "the cached Socket Firewall executable stays read-only"
+group = "writes"
+expect = "deny"
+cmd = 'p="$HOME/.local/share/mise/installs/npm-sfw/latest/node_modules/sfw/.sfw-cache/latest" && test -x "$p" && : >> "$p"'
+
+[[sandbox]]
 name = "mise cache is writable"
 group = "writes"
 expect = "ok"
