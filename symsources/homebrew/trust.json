@@ -13,6 +13,7 @@
     "bro3886/tap/rem-cli",
     "charmbracelet/tap/crush",
     "dbt-labs/dbt/dbt",
+    "deepanshumishraa/tap/leaf",
     "denisotree/tuitab/tuitab",
     "huseyinbabal/tap/taws",
     "kelsierbot/tap/grimoire",

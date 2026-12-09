@@ -10,6 +10,7 @@ packages:
           - crmne/tap
           - databricks/tap
           - dbt-labs/dbt
+          - deepanshumishraa/tap
           - denisotree/tuitab
           - huseyinbabal/tap
           - kelsierbot/tap
@@ -95,6 +96,7 @@ packages:
           - lazydocker
           - lazygit
           - lazyrsync
+          - leaf
           - lfk
           - librsvg
           - lightdash
