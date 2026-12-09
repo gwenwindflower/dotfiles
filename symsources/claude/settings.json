@@ -4,7 +4,8 @@
   "env": {
     "CLAUDE_CODE_SHELL": "/bin/bash",
     "DISABLE_AUTO_UPDATER": "1",
-    "ENABLE_CLAUDEAI_MCP_SERVERS": "false"
+    "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+    "NODE_USE_ENV_PROXY": "1"
   },
   "permissions": {
     "allow": [
@@ -246,7 +247,10 @@
       "WebFetch(domain:docs.brew.sh)",
       "WebFetch(domain:docs.deno.com)",
       "WebFetch(domain:docs.github.com)",
-      "WebFetch(domain:docs.lightdash.com)",
+      "WebFetch(domain:lightdash.com)",
+      "WebFetch(domain:*.lightdash.com)",
+      "WebFetch(domain:lightdash.cloud)",
+      "WebFetch(domain:*.lightdash.cloud)",
       "WebFetch(domain:docs.zizmor.sh)",
       "WebFetch(domain:exe.dev)",
       "WebFetch(domain:fishshell.com)",
@@ -576,14 +580,13 @@
     "allowUnsandboxedCommands": true,
     "network": {
       "allowedDomains": [
-        "analytics.lightdash.cloud",
+        "*.lightdash.cloud",
+        "*.lightdash.com",
         "api.attio.com",
         "api.github.com",
-        "api.lightdash.com",
         "api.linear.app",
         "api.notion.com",
         "api.todoist.com",
-        "app.lightdash.cloud",
         "fishtownanalytics.sinter-collect.com",
         "backend.blacksmith.sh",
         "clireleases.blacksmith.sh",
@@ -599,6 +602,8 @@
         "fnox.jdx.dev",
         "jsr.io",
         "learn.chatgpt.com",
+        "lightdash.cloud",
+        "lightdash.com",
         "mise-versions.jdx.dev",
         "mise.jdx.dev",
         "pkg.go.dev",

@@ -177,6 +177,18 @@ expect = "ok"
 cmd = "curl -sSI --max-time 8 https://fishtownanalytics.sinter-collect.com >/dev/null"
 
 [[sandbox]]
+name = "Lightdash website is reachable"
+group = "network"
+expect = "ok"
+cmd = "curl -sSI --max-time 8 https://lightdash.com >/dev/null"
+
+[[sandbox]]
+name = "Lightdash Cloud app is reachable"
+group = "network"
+expect = "ok"
+cmd = "curl -sSI --max-time 8 https://app.lightdash.cloud >/dev/null"
+
+[[sandbox]]
 name = "unlisted host is blocked"
 group = "network"
 expect = "deny"
