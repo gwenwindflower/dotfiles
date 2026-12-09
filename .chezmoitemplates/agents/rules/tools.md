@@ -70,6 +70,8 @@ First-class project-local knobs can be legitimate, such as checked-in tool confi
 
 Package managers are high stakes. Always stop before changing global package-manager settings, rebuilding global stores, relocating caches, or bypassing checksum/signature verification.
 
+If Socket Firewall (`sfw`) fails to start because the sandbox denied its updater a write inside its own `.sfw-cache`, run `sfw --help` on the host through the harness's review mechanism. This runs the wrapper's update check without starting a package install. Then retry the original SFW-wrapped install in the sandbox. If SFW warns about or blocks a package, report its verdict and stop. Never move the install to the host or rerun it without SFW to get past a verdict.
+
 #### Edit failures
 
 When an Edit/Write/apply patch fails to match the current content, re-read the affected file and correct the patch against what is actually there. Retry with the edit tool without asking when the intended change is clear and surrounding work can be preserved.

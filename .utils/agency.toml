@@ -55,9 +55,9 @@ cmd = "! mise ls --current 2>&1 >/dev/null | grep -q 'not permitted'"
 # ── Codex profile: writes ─────────────────────────────────────────
 
 [[sandbox]]
-name = "Socket Firewall can open its update timestamp for writing"
+name = "the Socket Firewall update timestamp stays read-only"
 group = "writes"
-expect = "ok"
+expect = "deny"
 cmd = 'p="$HOME/.local/share/mise/installs/npm-sfw/latest/node_modules/sfw/.sfw-cache/next-check" && test -f "$p" && : >> "$p"'
 
 [[sandbox]]

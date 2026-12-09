@@ -200,7 +200,6 @@ extends = ":workspace"
 # host PATH lookups and trust files resolve here; installs and trust run on the host
 ".bun/install/global" = "read"
 ".local/share/mise/installs" = "read"
-".local/share/mise/installs/npm-sfw/2.0.6/node_modules/.mise/sfw@2.0.6/node_modules/sfw/.sfw-cache/next-check" = "write"
 ".local/share/mise/shims" = "read"
 ".local/share/nvim/lazy" = "read"
 ".local/share/nvim/mason" = "read"
