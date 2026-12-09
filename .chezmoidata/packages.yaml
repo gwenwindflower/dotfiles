@@ -271,6 +271,7 @@ packages:
         - cargo-audit
         - cargo-edit
         - cargo-pretty-build
+        - cargo-tree-tui
         - cargo-update
         - ck-search
         - cloudflare-speed-cli
