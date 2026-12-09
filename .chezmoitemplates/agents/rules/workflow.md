@@ -51,9 +51,44 @@ The girlOS Obsidian vault is Winnie's knowledge base for deep dives and learning
 - Land a note in `org/inbox/` by default, `dev/<project>/` when the project already has a folder there, `dev/seeds.md` (append) for new project ideas, or `pen/00_ideas/` for writing seeds.
 - Link the note in the reply.
 
-### Herdr
+### Terminal multiplexer
 
-Sessions usually run inside Herdr (`HERDR_ENV=1`), which lets you launch tools and agents where Winnie can watch them. Before your first `herdr` command in a session, run `herdr --skill` for the version-matched briefing; the CLI's help is the syntax authority.
+Sessions run inside a multiplexer that lets you launch tools and agents where Winnie can watch them. Use Rex by default. Use Herdr only when `HERDR_ENV=1` or Winnie asks for it; `REX_BLOCK` confirms a Rex session when in doubt.
+
+#### Rex
+
+Before your first `rex` command in a session, run `rex __internal skill` for the version-matched guide. If that fails, start from `rex whoami --json` and `rex --help`. The CLI's help is the syntax authority; for features without a command, such as floating layers, find the method with `rex api list` and read it with `rex api describe <method> --json`.
+
+- Work in the session that holds `$REX_BLOCK` unless directed otherwise; commands default to it.
+- Run a server, test watcher, or long command for Winnie in a sibling pane: `rex split -b "$REX_BLOCK" --split=right -c "$PWD" --focus=false --json`, then `rex send -b <block-id> '<command>'` and `rex send-key -b <block-id> enter`.
+- Start an agent with its brief as the program's argument, such as `-- claude '<brief>'`, so it starts working without a separate submit. Pass `--focus=false` to keep Winnie's focus where it is.
+- Check on an agent with `rex capture -b <block-id> --trim` and read the tail.
+- Read IDs from JSON responses, and close only the panes, tabs, and layers you created.
+
+##### Dispatching a task to a worktree agent
+
+This is the go-to way to hand a self-contained task to a parallel agent. Rex has no nested worktree workspaces, so each worktree gets its own tab in the current session:
+
+1. Create the worktree with `wt switch -c <branch>` on the host.
+2. Open a tab named after the branch that starts the agent in the worktree: `rex window new <branch> -c <worktree-path> --focus=false --json -- claude '<brief>'`. Use the agent Winnie names when she names one. Save `.window_id` and `.block_ids[0]`.
+3. Make the brief self-contained: the task or issue, acceptance criteria, and how the work lands, whether that's `wt merge` or a PR. The agent commits in its own worktree.
+4. Check on it with `rex capture`. If it's blocked on a question, show Winnie the question rather than answering it yourself.
+5. Close the tab after `wt merge` or `wt remove`.
+
+When you run more than one agent in the same worktree, start each extra agent in its own floating layer in that worktree's tab, then minimize the layer. Minimized layers keep running and stay visible as live subagents, and Winnie can restore or dock them into any arrangement. Build the request with `jq` so the brief is quoted safely; `rex api call` fills in the session:
+
+```bash
+jq -n --arg tab "$tab_id" --arg cwd "$worktree" --arg name "$agent" --arg brief "$brief" \
+  '{window_id: $tab, bounds: [0.1, 0.1, 0.8, 0.8], layout: {block: {flavor: "com.superlogical.terminal.shell", label: $name, options: {cwd: $cwd, command: ["claude", $brief]}}}}' |
+  rex api call -s "$REX_BLOCK" session.new_layer -
+rex api call -s "$REX_BLOCK" session.set_layer_state '{"layer_id": "<layer-id>", "state": "minimized"}'
+```
+
+The `new_layer` response carries `.layer_id` and `.block_ids[0]`. Close a layer you created with `session.close_layer`.
+
+#### Herdr
+
+Before your first `herdr` command in a session, run `herdr --skill` for the version-matched briefing; the CLI's help is the syntax authority.
 
 - Work in the Herdr session you were launched from unless directed otherwise; the inherited `HERDR_SOCKET_PATH` already targets it, so this works without extra arguments.
 - Run a server, test watcher, or long command for Winnie in a sibling pane: `herdr pane split --current --direction right --cwd "$PWD" --no-focus`, then `herdr pane run <pane-id> "<command>"`.
@@ -64,18 +99,16 @@ Sessions usually run inside Herdr (`HERDR_ENV=1`), which lets you launch tools a
 
 **Workaround**: `herdr agent prompt` submits with a plain Enter, which the agents' keybindings treat as a newline because only mod+Enter submits. The brief lands in the composer unsent, and the agent sits idle. Follow every `agent prompt` with `herdr agent send-keys <name> ctrl+enter`, then wait with `herdr agent wait <name>`.
 
-#### Dispatching a task to a worktree agent
-
-This is the go-to way to hand a self-contained task to a parallel agent:
+##### Dispatching a task to a worktree agent in Herdr
 
 1. Create the worktree and open its nested workspace, following Herdr worktree workspaces in the Git rules.
 2. Find the new workspace's root shell pane with `herdr pane list --workspace <workspace-id>`.
 3. Start the agent there, named after the branch: `herdr agent start <name> --kind claude --pane <pane-id>`. Use the kind Winnie asks for when she names one.
-4. Prompt it with a self-contained brief: the task or issue, acceptance criteria, and how the work lands, whether that's `wt merge` or a PR. The agent commits in its own worktree.
+4. Prompt it with the same self-contained brief as in Rex.
 5. Check on it with `herdr agent wait` and `herdr agent read`. If it reports `blocked`, show Winnie the question rather than answering it yourself.
 
 When you drive more than one agent in the same worktree workspace, give each its own tab with `herdr tab create --workspace <workspace-id> --label <name>` (its root pane is `.result.root_pane`) rather than splitting panes, so every agent gets a full-size view Winnie can flip between.
 
-#### Reviewing changes in Hunk
+### Reviewing changes in Hunk
 
 Hunk is a terminal diff viewer Winnie uses to review changes. When she says she'll review the session's changes in Hunk, run `hunk skill show` for the version-matched briefing, then work through her open review with `hunk session` commands. The TUI is hers; never launch `hunk diff` or `hunk show` yourself.

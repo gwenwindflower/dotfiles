@@ -39,7 +39,7 @@ Every new branch starts as a worktree: `wt switch -c <branch>`. A worktree is al
 
 ##### Herdr worktree workspaces
 
-Herdr nests each linked worktree's workspace under its repository's root workspace in the sidebar. When `HERDR_ENV=1`, which is almost always, a worktree you create gets opened as that nested workspace so Winnie can see it:
+In Rex, a worktree you create gets its own tab, as described under Terminal multiplexer in the Workflow rules. Herdr nests each linked worktree's workspace under its repository's root workspace in the sidebar; when you're working in Herdr, open a worktree you create as that nested workspace so Winnie can see it:
 
 ```bash
 wt switch -c <branch>
