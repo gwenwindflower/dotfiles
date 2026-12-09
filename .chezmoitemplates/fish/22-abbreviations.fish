@@ -14,6 +14,8 @@ abbr --add pp bat
 abbr --add pcp fish_clipboard_copy
 abbr --add ppp fish_clipboard_paste
 abbr --add jmin "fish_clipboard_paste | jq -c | fish_clipboard_copy"
+abbr --add tails tspin
+abbr --add tsp tspin
 # shell
 abbr --add r fresh -r
 abbr --add rr fresh
@@ -70,12 +72,10 @@ abbr --add kiki kitty --detach --session ~/.config/kitty/sessions/herdr.kitty-se
 # network
 abbr --add ipext "curl https://api64.ipify.org | fish_clipboard_copy"
 abbr --add mulv mullvad
-abbr --add tls tailscale
+abbr --add tsl tailscale
 ## ssh (kitten ssh — macOS only, kitty terminal)
 abbr --add sshk kitten ssh -A
 abbr --add ssha ssh -A
-### moshi
-abbr --add moshi moshi-hook
 # cloud
 ## gcp
 abbr --add gcld gcloud
@@ -128,6 +128,8 @@ abbr --add tmd tmux detach-client
 abbr --add tmrm tmux kill-server
 abbr --add tmw twin (basename "$PWD") --cmd
 abbr --add tmh tmux_hint
+## rex
+abbr --add rexcfr rex config reload
 # dotfiles
 abbr --add cm chezmoi
 abbr --add cmcd chezmoi cd
@@ -138,7 +140,10 @@ abbr --add cmra chezmoi re-add
 abbr --add cmaf chezmoi add --follow
 abbr --add cmahp chezmoi re-add ~/.config/herdr/plugins.json
 abbr --add cmahi "chezmoi re-add ~/.config/opencode/plugins/herdr-agent-state.js ~/.config/opencode/herdr-tui-session.js ~/.config/opencode/tui.jsonc ~/.claude/hooks/herdr-agent-state.sh ~/.codex/herdr-agent-state.sh ~/.codex/hooks.json"
-abbr --add cmahxc "chezmoi re-add ~/Library/Application\ Support/hex/settings.json"
+abbr --add cmahx "chezmoi re-add ~/Library/Application\ Support/hex/settings.json"
+abbr --add cmarx "chezmoi re-add ~/.config/rex/init.lua"
+abbr --add cmarxpl "chezmoi re-add ~/.config/rex/plugins/leaf/init.lua"
+abbr --add cmacxh "chezmoi re-add ~/.codex/hooks.json"
 abbr --add cmx chezmoi apply
 abbr --add cmxx chezmoi apply ~/.config/
 abbr --add cmxf chezmoi apply ~/.config/fish/
@@ -204,8 +209,8 @@ abbr --add cxa codex agents
 abbr --add oc opencode
 abbr --add occf "ee $HOME/.config/opencode"
 abbr --add ocsv opencode service
-abbr --add ocsvo opencode service start
-abbr --add ocsvx opencode service stop
+abbr --add ocsvs opencode service start
+abbr --add ocsvq opencode service stop
 abbr --add ocsvst opencode service status
 ## claude
 abbr --add cl claude
@@ -467,6 +472,7 @@ abbr --add ghskii gh skill install --agent universal --scope user
 abbr --add ghskils gh skill list --agent universal --scope user
 abbr --add ghskis gh skill search
 abbr --add ghskiup gh skill update
+abbr --add ghst gh stack
 ## shortening my git aliases
 abbr --add gmain git main
 abbr --add glast git last-touch
@@ -518,11 +524,9 @@ abbr --add gshd git showd
 abbr --add glod git logd
 ## worktrunk
 abbr --add wts wt switch
-abbr --add wtc wt switch -c
 abbr --add wtsc wt switch -c
 abbr --add wtspr wt switch --prs
 abbr --add wtsm wt switch main
-abbr --add wtmain wt switch main
 abbr --add wtm wt merge
 abbr --add wtms wt merge --squash
 abbr --add wtt wt step
@@ -530,13 +534,18 @@ abbr --add wtrb wt step rebase
 abbr --add wtrbm wt step rebase main
 abbr --add wtd wt step diff
 abbr --add wtp wt step push
+abbr --add wtpru wt step prune
 abbr --add wtls wt list
 abbr --add wtcf wt config
 abbr --add wtcfa wt config approvals
 abbr --add wtcfaa wt config approvals add
 abbr --add wtrm wt remove
 abbr --add wtrm! wt remove --force
-abbr --add wtrm!! wt remove --force -D
+abbr --add wtrmd wt remove -D
+abbr --add wtrmd! wt remove --force -D
+abbr --add wtrmr wt remove --reap
+abbr --add wtrmrd wt remove -D --reap
+abbr --add wtrmrd! wt remove -D --reap --force
 #  media
 abbr --add spotify spotify_player
 abbr --add spt spotify_player
