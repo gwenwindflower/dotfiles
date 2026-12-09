@@ -2,6 +2,10 @@
 # 19 — Finalize PATH
 # =============================================================================
 
+if test -n "$REX_BIN_DIR"
+    fish_add_path --path "$REX_BIN_DIR"
+end
+
 # Finalize static PATH ordering before mise adds the active toolset.
 {{ if eq .chezmoi.os "darwin" -}}
 ## Brew priorities over macOS builtins
