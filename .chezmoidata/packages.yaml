@@ -258,7 +258,6 @@ packages:
           - mullvad-browser
           - signal
         work:
-          - canario
           - google-chrome
           - microsoft-teams
           - slack
