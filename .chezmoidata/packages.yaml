@@ -243,6 +243,7 @@ packages:
           - postico
           - reader
           - rencal
+          - rex-app
           - secretive
           - spotifast
           - sprites
