@@ -1,4 +1,5 @@
 {{ if eq .chezmoi.os "darwin" "linux" -}}
+{{ if eq (env "CHEZMOI_ONESHOT") "1" -}}
 #!/bin/bash
 # Materialize symsource symlinks for ephemeral one-shot installs.
 #
@@ -9,17 +10,13 @@
 # script replaces those symlinks with copies of their target content
 # before purge runs.
 #
-# No-op when CHEZMOI_ONESHOT is unset, so persistent workstations keep
-# their round-trip behavior (external tools editing the symlinked file
-# write through to the chezmoi-tracked source).
+# Renders empty when CHEZMOI_ONESHOT is unset, so persistent workstations
+# skip it and keep their round-trip behavior (external tools editing the
+# symlinked file write through to the chezmoi-tracked source).
 
 set -euo pipefail
 
 {{ template "script-log.sh" }}
-
-if [ "${CHEZMOI_ONESHOT:-}" != "1" ]; then
-  exit 0
-fi
 
 log_step "Materializing symsource symlinks (CHEZMOI_ONESHOT=1)"
 
@@ -50,6 +47,7 @@ for root in "${roots[@]}"; do
 done
 
 log_success "materialized $materialized symlink(s)"
+{{ end -}}
 {{ else -}}
 {{ fail (printf "unsupported OS: %s" .chezmoi.os) }}
 {{ end -}}
