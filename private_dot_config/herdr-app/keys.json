@@ -8,9 +8,9 @@
     "cmd-/": "app.help",
     "cmd-shift-/": "app.help",
     "cmd-p": "mod.open:picker",
-    "cmd-ctrl-l": "layout.switch",
-    "cmd-b": "layout.toggle:sidebar",
+    "cmd-alt-l": "layout.switch",
     "cmd-shift-s": "layout.toggle:sidebar",
+    "cmd-shift-b": "layout.toggle:panel",
     "cmd-=": "app.zoom_in",
     "cmd-+": "app.zoom_in",
     "cmd--": "app.zoom_out",
@@ -33,8 +33,7 @@
     "ctrl-9": "space.select:9",
 
     "cmd-t": "tab.new",
-    "cmd-shift-t": "tab.new",
-    "cmd-w": "tab.close",
+    "cmd-shift-w": "tab.close",
     "f2": "tab.rename",
     "cmd-shift-i": "tab.rename",
     "cmd-shift-h": "tab.prev",
@@ -43,8 +42,18 @@
     "cmd-shift-]": "tab.next",
     "ctrl-tab": "tab.next",
     "ctrl-shift-tab": "tab.prev",
-    "alt-shift-h": { "command": "tab.move", "args": { "by": -1 } },
-    "alt-shift-l": { "command": "tab.move", "args": { "by": 1 } },
+    "alt-shift-[": {
+      "command": "tab.move",
+      "args": {
+        "by": -1
+      }
+    },
+    "alt-shift-]": {
+      "command": "tab.move",
+      "args": {
+        "by": 1
+      }
+    },
     "cmd-1": "tab.select:1",
     "cmd-2": "tab.select:2",
     "cmd-3": "tab.select:3",
@@ -59,34 +68,54 @@
     "cmd-d": "pane.split:right",
     "cmd-shift--": "pane.split:down",
     "cmd-shift-d": "pane.split:down",
-    "cmd-shift-w": "pane.close",
+    "cmd-w": "pane.close",
     "cmd-shift-z": "pane.zoom",
     "cmd-shift-enter": "pane.zoom",
-    "cmd-alt-h": "pane.go:left",
-    "cmd-alt-j": "pane.go:down",
-    "cmd-alt-k": "pane.go:up",
-    "cmd-alt-l": "pane.go:right",
-    "cmd-alt-left": "pane.go:left",
-    "cmd-alt-down": "pane.go:down",
-    "cmd-alt-up": "pane.go:up",
-    "cmd-alt-right": "pane.go:right",
-    "cmd-alt-shift-h": "pane.swap:left",
-    "cmd-alt-shift-j": "pane.swap:down",
-    "cmd-alt-shift-k": "pane.swap:up",
-    "cmd-alt-shift-l": "pane.swap:right",
-    "cmd-alt-shift-left": "pane.swap:left",
-    "cmd-alt-shift-down": "pane.swap:down",
-    "cmd-alt-shift-up": "pane.swap:up",
-    "cmd-alt-shift-right": "pane.swap:right",
+    "ctrl-cmd-h": "pane.go:left",
+    "ctrl-cmd-j": "pane.go:down",
+    "ctrl-cmd-k": "pane.go:up",
+    "ctrl-cmd-l": "pane.go:right",
+    "alt-shift-h": "pane.swap:left",
+    "alt-shift-j": "pane.swap:down",
+    "alt-shift-k": "pane.swap:up",
+    "alt-shift-l": "pane.swap:right",
+    "ctrl-left": "pane.swap:left",
+    "ctrl-down": "pane.swap:down",
+    "ctrl-up": "pane.swap:up",
+    "ctrl-right": "pane.swap:right",
 
     "cmd-shift-n": "agent.next",
     "cmd-shift-p": "agent.prev",
     "cmd-]": "agent.next",
     "cmd-[": "agent.prev",
 
-    "cmd-shift-e": { "command": "terminal.open", "args": { "argv": ["nvim"], "place": "right" } },
-    "cmd-alt-g": { "command": "terminal.open", "args": { "argv": ["lazygit"], "name": "lazygit" } },
-    "cmd-alt-f": { "command": "terminal.open", "args": { "argv": ["yazi"], "place": "right" } }
+    "cmd-shift-e": {
+      "command": "terminal.open",
+      "args": {
+        "argv": [
+          "nvim"
+        ],
+        "place": "right"
+      }
+    },
+    "cmd-alt-g": {
+      "command": "terminal.open",
+      "args": {
+        "argv": [
+          "lazygit"
+        ],
+        "name": "lazygit"
+      }
+    },
+    "cmd-alt-f": {
+      "command": "terminal.open",
+      "args": {
+        "argv": [
+          "yazi"
+        ],
+        "place": "right"
+      }
+    }
   },
   "terminal": {
     "cmd-f": "terminal.search",

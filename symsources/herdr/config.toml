@@ -58,7 +58,7 @@ toggle_sidebar = ["prefix+s", "shift+super+s"]
 # focus_pane_* = handled by herdr-splits plugin
 close_pane = ["prefix+d", "shift+super+w"]
 zoom = ["prefix+z", "shift+super+z"]
-last_pane = ["prefix+`", "shift+super+0"]
+last_pane = ["prefix+`", "super+`"]
 split_vertical = ["prefix+|", "prefix+ctrl+v", "shift+super+\\"]
 split_horizontal = ["prefix+-", "prefix+ctrl+s", "shift+super+-"]
 new_tab = ["prefix+c", "shift+super+t"]
@@ -131,7 +131,7 @@ command = "wtherdr.create"
 description = "wt create worktree"
 
 [[keys.command]]
-key = ["prefix+super+g"]
+key = ["prefix+ctrl+g"]
 type = "plugin_action"
 command = "wtherdr.merge"
 description = "wt merge worktree"
@@ -149,16 +149,22 @@ command = "wtherdr.hook"
 description = "wt hooks"
 
 [[keys.command]]
-key = "prefix+ctrl+g"
+key = "prefix+shift+ctrl+g"
 type = "plugin_action"
 command = "wtherdr.remove"
 description = "wt remove worktree"
 
 [[keys.command]]
-key = "alt+super+g"
+key = "prefix+super+g"
 type = "pane"
 command = "lazygit"
 description = "lazygit overlay"
+
+[[keys.command]]
+key = "prefix+alt+super+g"
+type = "pane"
+command = "gh dash"
+description = "github dash"
 
 # nav
 [[keys.command]]
