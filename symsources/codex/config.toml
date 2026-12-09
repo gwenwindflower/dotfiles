@@ -3,7 +3,7 @@
 # The upstream schema mistypes some keys, so tombi reports errors on valid
 # config. Known false positives are marked "upstream schema" inline.
 
-model = "gpt-6.2-sol"
+model = "gpt-6.2-astra"
 personality = "friendly"
 approval_policy = "on-request"
 approvals_reviewer = "auto_review"
@@ -486,10 +486,13 @@ enabled = true
 [plugins."worktrunk-markers@worktrunk"]
 enabled = true
 
+[plugins."plan@openai-bundled"]
+enabled = true
+
 [mcp_servers.node_repl]
 args = []
 command = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl"
-env_vars = ["BROWSER_USE_ACCESS_EXECUTOR_ID", "BROWSER_USE_ACCESS_PIPE_PATH", "BROWSER_USE_ACCESS_VERIFYING_IDENTITY"]
+env_vars = ["BROWSER_USE_ACCESS_EXECUTOR_ID", "BROWSER_USE_ACCESS_PIPE_PATH", "BROWSER_USE_ACCESS_VERIFYING_IDENTITY", "CODEX_APP_RUNTIME_CLI_PATH"]
 startup_timeout_sec = 120
 
 [mcp_servers.node_repl.env]
@@ -503,18 +506,21 @@ BROWSER_USE_TINYSKY_ENABLED = "1"
 NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
 BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.1111.71704"
-NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/winnie/.codex/plugins/cache/openai-bundled/browser/26.1111.71704/scripts/browser-service.mjs"}'
+BROWSER_USE_CODEX_APP_VERSION = "26.1201.41126"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/winnie/.codex/plugins/cache/openai-bundled/browser/26.1201.41126/scripts/browser-service.mjs"}'
 CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
+NODE_REPL_LAZY_TRUSTED_WORKER = "0"
 
 [mcp_servers.rainbow_machine]
 url = "https://mcp.lightdash.rainbowmachine.dev/mcp"
 
 [mcp_servers.lightdash-console]
 url = "https://console.lightdash.com/mcp"
+enabled = false
 
 [mcp_servers.lightdash]
 url = "https://analytics.lightdash.cloud/api/v1/mcp"
+enabled = false
 
 [mcp_servers.crest-browser]
 command = "crest-browser"
@@ -778,6 +784,9 @@ trust_level = "trusted"
 trust_level = "trusted"
 
 [projects."/Users/winnie/.codex/pets/espeon-3d"]
+trust_level = "trusted"
+
+[projects."/Users/winnie/dev/lightdash/lightdash-desktop"]
 trust_level = "trusted"
 
 [apps._default]
