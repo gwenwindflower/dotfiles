@@ -134,7 +134,6 @@ packages:
           - redpanda
           - rem-cli
           - resvg
-          - rich-cli
           - ripgrep
           - rm-improved
           - rsync
@@ -292,6 +291,7 @@ packages:
         - modal
         - nbpreview
         - rematter
+        - rich-cli
         - ruff
       personal:
         - zmk
