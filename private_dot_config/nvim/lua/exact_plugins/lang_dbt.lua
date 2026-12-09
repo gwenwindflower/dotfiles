@@ -14,7 +14,25 @@ return {
   },
   {
     "stevearc/conform.nvim",
-    opts = { formatters_by_ft = { dbt = { "sqlfmt" } } },
+    opts = {
+      formatters_by_ft = {
+        dbt = { "dbt_format" },
+        sql = { "sqlfmt" },
+        mysql = { "sqlfmt" },
+        plsql = { "sqlfmt" },
+      },
+      formatters = {
+        dbt_format = {
+          command = "dbt",
+          args = { "format", "$FILENAME" },
+          stdin = false,
+          cwd = function(_, ctx)
+            return vim.fs.root(ctx.dirname, "dbt_project.yml")
+          end,
+          require_cwd = true,
+        },
+      },
+    },
   },
   {
     "mfussenegger/nvim-lint",
