@@ -195,6 +195,12 @@ expect = "ok"
 cmd = "python3 -c 'import os, socket; s = socket.socket(socket.AF_UNIX); s.settimeout(2); s.connect(os.path.expanduser(\"~/.config/herdr/herdr.sock\")); s.close()'"
 
 [[sandbox]]
+name = "Rex server socket is reachable"
+group = "integrations"
+expect = "ok"
+cmd = "python3 -c 'import os, socket; s = socket.socket(socket.AF_UNIX); s.settimeout(2); s.connect(os.path.expanduser(\"~/Library/Application Support/rex/server.sock\")); s.close()'"
+
+[[sandbox]]
 name = "unlisted Unix socket binding is blocked"
 group = "integrations"
 expect = "deny"
@@ -684,4 +690,24 @@ expect = "prompt"
 
 [[rule]]
 cmd = "lightdash login https://app.lightdash.cloud"
+expect = "prompt"
+
+[[rule]]
+cmd = "rex capture -b block:1 --trim"
+expect = "none"
+
+[[rule]]
+cmd = "rex session rename rex-agent-rules"
+expect = "none"
+
+[[rule]]
+cmd = "rex window new feat-x -- claude go"
+expect = "prompt"
+
+[[rule]]
+cmd = "rex api call -s block:1 session.new_layer -"
+expect = "prompt"
+
+[[rule]]
+cmd = "rex window close window:1"
 expect = "prompt"

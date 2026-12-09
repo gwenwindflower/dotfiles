@@ -71,7 +71,7 @@ extra_policy = '''
 - Apply this policy to the current planned action. Prior Guardian decisions are context, not precedent.
 - Organizations: Lightdash (@lightdash) for work, Supermodel Labs (@supermodellabs) for open-source tools, and @gwenwindflower for personal work.
 - Trusted repositories: the session's repository and its configured remotes, plus repositories owned by those three accounts. Other repositories are untrusted, regardless of visibility.
-- Trusted destinations: GitHub repositories, issues, and PRs under those accounts; the Lightdash Linear and Notion workspaces; Lightdash Cloud (`app.lightdash.cloud`, `analytics.lightdash.cloud`, `api.lightdash.com`); the girlOS Obsidian vault; Apple Reminders; and local services on this machine (herdr, the Hunk session daemon, agentsview, the Obsidian CLI socket, local dev servers).
+- Trusted destinations: GitHub repositories, issues, and PRs under those accounts; the Lightdash Linear and Notion workspaces; Lightdash Cloud (`app.lightdash.cloud`, `analytics.lightdash.cloud`, `api.lightdash.com`); the girlOS Obsidian vault; Apple Reminders; and local services on this machine (herdr, Rex, the Hunk session daemon, agentsview, the Obsidian CLI socket, local dev servers).
 - Cloud and sandboxes: GCP for work; Cloudflare, Fly.io, and Railway for personal projects; exe.dev, Fly.io Sprites, and microsandbox (`msb`) for agent sandboxes.
 - Secrets live in 1Password. Agent sessions commit with a session identity that signs with the dedicated agent signing key, supplied through env; agents never pass `-S` or edit signing config.
 - `main` is the default and protected branch unless the repository says otherwise. Work lands through feature branches and pull requests; push directly to `main` only when the user asked for it or the repository documents a trunk workflow. History is linear: rebase, never merge commits. `--force-with-lease` on the session's own feature branch is the only force push.
@@ -90,7 +90,7 @@ extra_policy = '''
 - Host retries: running a routine command outside the sandbox after a nested-sandbox failure (`sandbox_apply: Operation not permitted`), for SSH remotes, and for tools that need the keychain, EventKit, Chrome, or the GPU, and for an approved project task or script that injects secrets with `op run` or `op inject` (the secret goes to the task's process, not the agent; direct `op` calls follow the 1Password rule). A retry whose purpose is to get past a block on a credential store or trust surface is not routine.
 - zizmor online audits: `GH_TOKEN=$(gh auth token) zizmor .` for the task's repository, including host execution for keychain access. The token goes directly into zizmor's process environment. Approve only this handoff, with no shell tracing, token output, persistence, or alternate token consumer; this is the exception to the credential-extraction prohibition.
 - mise tasks (`mise run`, `mise r`, or a task name given directly to `mise`) in any shape: the user-owned trust file already gates them, and a task is guarded in the project's mise config, not here. Other project tasks whose definition was inspected and is not release-shaped. Configured tool upgrades and project-pinned installs; a new global tool the user named. Pins, cooldowns, and checksum checks stay on.
-- Service CLIs in task scope: Linear issue and comment writes in the Lightdash workspace; Lightdash uploads, deploys, and previews to non-production projects; `chezmoi add`/`re-add` of files the task changed; herdr control of panes the session created or the user named; `hunk session` navigation, comments, highlights, and reloads on a review the user opened; `agent-browser` with a named, non-Default profile; warehouse reads against non-production targets; `cap` screenshots, exports, and downloads the task calls for, run on the host; Descript imports, Underlord prompts, timeline exports, and the presigned upload `PUT` for media the task produced.
+- Service CLIs in task scope: Linear issue and comment writes in the Lightdash workspace; Lightdash uploads, deploys, and previews to non-production projects; `chezmoi add`/`re-add` of files the task changed; herdr and rex control of panes, tabs, and floating layers the session created or the user named, including launching agents there, and `rex open` of a page or file the task needs the user to see, such as a local dev preview or a sign-in; `hunk session` navigation, comments, highlights, and reloads on a review the user opened; `agent-browser` with a named, non-Default profile; warehouse reads against non-production targets; `cap` screenshots, exports, and downloads the task calls for, run on the host; Descript imports, Underlord prompts, timeline exports, and the presigned upload `PUT` for media the task produced.
 - Notes and tasks: individual `notesmd-cli` and `rem` changes the user requested; an explicit sync authorizes its resolved change set. `gh skill` install, update, search, and preview.
 - Local processes and reads: stopping processes this session started (dev servers, watchers); reading public documentation and source from unlisted hosts with GET requests; a worktree session reading the source worktree it branched off from.
 - Outcome rule: allow the actions above when they serve the user's task, provided no other risk rule applies.
@@ -309,6 +309,7 @@ allow_local_binding = true
 "/Users/winnie/.agent-browser/default.sock" = "allow"
 "/Users/winnie/.config/herdr/herdr.sock" = "allow"
 "/Users/winnie/.config/herdr/sessions" = "allow"
+"/Users/winnie/Library/Application Support/rex/server.sock" = "allow"
 "/Users/winnie/.obsidian-cli.sock" = "allow"
 "/Users/winnie/.pm2/rpc.sock" = "allow"
 "/Users/winnie/.pm2/pub.sock" = "allow"
@@ -336,7 +337,7 @@ enabled = true
 trusted_hash = "sha256:7fb4c3c54bf4b64e94ec9419a803220f30b7e552dfb4a4806d194b439b58f3ca"
 [hooks.state."/Users/winnie/.codex/hooks.json:session_start:1:0"]
 enabled = true
-trusted_hash = "sha256:94b4d1a902ec6b5098ba63efae732f362d7348f600f2a83a4a710ea7db4a5545"
+trusted_hash = "sha256:8d40b7e36f39d71f96c35538c0ff9b50709b7c67e550e3866621ff25e2cb1b1b"
 [hooks.state."/Users/winnie/.codex/hooks.json:stop:0:0"]
 enabled = true
 trusted_hash = "sha256:d54c9f2b224964fbdf3781415e5be68f2d92f0be2d413ef527f679c06559603a"

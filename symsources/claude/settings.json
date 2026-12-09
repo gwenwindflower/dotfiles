@@ -45,6 +45,46 @@
       "Bash(herdr agent rename *)",
       "Bash(herdr session list *)",
       "Bash(herdr notification show *)",
+      "Bash(rex __internal skill)",
+      "Bash(rex skill show *)",
+      "Bash(rex skill status *)",
+      "Bash(rex whoami)",
+      "Bash(rex whoami *)",
+      "Bash(rex ls)",
+      "Bash(rex ls *)",
+      "Bash(rex list *)",
+      "Bash(rex version)",
+      "Bash(rex version *)",
+      "Bash(rex keymap *)",
+      "Bash(rex session ls *)",
+      "Bash(rex session list *)",
+      "Bash(rex session inspect *)",
+      "Bash(rex session rename *)",
+      "Bash(rex window ls *)",
+      "Bash(rex window list *)",
+      "Bash(rex window inspect *)",
+      "Bash(rex window rename *)",
+      "Bash(rex block ls *)",
+      "Bash(rex block list *)",
+      "Bash(rex block inspect *)",
+      "Bash(rex block types *)",
+      "Bash(rex block capture *)",
+      "Bash(rex block rename *)",
+      "Bash(rex block call * process)",
+      "Bash(rex block call * modes)",
+      "Bash(rex capture *)",
+      "Bash(rex wait *)",
+      "Bash(rex zoom *)",
+      "Bash(rex move *)",
+      "Bash(rex swap *)",
+      "Bash(rex api list *)",
+      "Bash(rex api describe *)",
+      "Bash(rex actions *)",
+      "Bash(rex client ls *)",
+      "Bash(rex client list *)",
+      "Bash(rex client inspect *)",
+      "Bash(rex hosts list *)",
+      "Bash(rex hosts check *)",
       "Bash(hunk session *)",
       "Bash(hunk skill *)",
       "Bash(agent-browser close *)",
@@ -456,6 +496,15 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
       }
     ]
   },
@@ -552,6 +601,7 @@
         "~/.agent-browser/default.sock",
         "~/.config/herdr/herdr.sock",
         "~/.config/herdr/sessions",
+        "~/Library/Application Support/rex/server.sock",
         "~/.obsidian-cli.sock",
         "~/.pm2/rpc.sock",
         "~/.pm2/pub.sock",
@@ -810,7 +860,7 @@
       "Project tasks and host retries: mise tasks (`mise run`, `mise r`, or a task name given directly to `mise`) in any shape, since mise's user-owned trust file already gates them and a task is guarded in the project's mise config, not here; other task-runner invocations (`deno task`, `make`, `npm`/`aube run`) whose task definition was inspected and is not release-shaped; retrying a routine command outside the sandbox after a nested-sandbox failure (`sandbox_apply: Operation not permitted`), for tools that need the keychain, EventKit, or Chrome, for SSH remotes, for local GPU model work, and for an approved project task or script that injects secrets with `op run` or `op inject` (the secret goes to the task's process, not the agent; direct `op` calls follow the 1Password secrets rule)",
       "zizmor online audits: `GH_TOKEN=$(gh auth token) zizmor .` for the task's repository, including host execution for keychain access. The token goes directly into zizmor's process environment. Approve only this handoff, with no shell tracing, token output, persistence, or alternate token consumer; this is the exception to the credential-extraction prohibition",
       "Tool installs and upgrades: configured upgrades (`brew upgrade`, `mise up`, `uv tool upgrade`, `rustup update`) and project-pinned installs (`mise install` in a project with a mise config); installing a new global tool the user named. Pins, release-age cooldowns, and checksum or signature checks stay on",
-      "Service CLIs in task scope: `linear-cli` issue and comment writes in the Lightdash workspace; `lightdash` uploads, deploys, and previews to non-production projects; `chezmoi add`/`re-add` of files the task changed; `herdr` control of panes the session created or the user named; `hunk session` navigation, comments, highlights, and reloads on a review the user opened; `agent-browser` interaction with a named, non-Default profile; warehouse reads (`bq query`, `dbt run`/`build`) against non-production targets; `cap` screenshots, exports, and downloads the task calls for, run on the host, plus `cap` diagnostics, capture-target listing, and library reads in any flag shape; Descript imports, Underlord prompts, timeline exports, and the presigned upload `PUT` for media the task produced",
+      "Service CLIs in task scope: `linear-cli` issue and comment writes in the Lightdash workspace; `lightdash` uploads, deploys, and previews to non-production projects; `chezmoi add`/`re-add` of files the task changed; `herdr` and `rex` control of panes, tabs, and floating layers the session created or the user named, including launching agents there, and `rex open` of a page or file the task needs the user to see, such as a local dev preview or a sign-in; `hunk session` navigation, comments, highlights, and reloads on a review the user opened; `agent-browser` interaction with a named, non-Default profile; warehouse reads (`bq query`, `dbt run`/`build`) against non-production targets; `cap` screenshots, exports, and downloads the task calls for, run on the host, plus `cap` diagnostics, capture-target listing, and library reads in any flag shape; Descript imports, Underlord prompts, timeline exports, and the presigned upload `PUT` for media the task produced",
       "Notes, tasks, and skills: individual `notesmd-cli` and `rem` changes the user requested (edits, moves, named deletions, status and date changes); an explicit sync authorizes its resolved change set; `gh skill` install, add, update, search, and preview",
       "Local processes and reads: stopping processes this session started (dev servers, watchers); reading public documentation and source from unlisted hosts with GET requests; a worktree session reading the source worktree it branched off from"
     ],
@@ -839,14 +889,14 @@
     "environment": [
       "**Organizations**: Lightdash (@lightdash) for work, Supermodel Labs (@supermodellabs) for open-source tools, and @gwenwindflower for personal work",
       "**Trusted repositories**: the session's repository and its configured remotes, plus repositories owned by those three accounts. Other repositories are untrusted, regardless of visibility",
-      "**Trusted destinations**: GitHub repositories, issues, and PRs under those accounts; the Lightdash Linear and Notion workspaces; Lightdash Cloud (`app.lightdash.cloud`, `analytics.lightdash.cloud`, `api.lightdash.com`); the girlOS Obsidian vault; Apple Reminders; and local services on this machine (herdr, the Hunk session daemon, agentsview, the Obsidian CLI socket, local dev servers)",
+      "**Trusted destinations**: GitHub repositories, issues, and PRs under those accounts; the Lightdash Linear and Notion workspaces; Lightdash Cloud (`app.lightdash.cloud`, `analytics.lightdash.cloud`, `api.lightdash.com`); the girlOS Obsidian vault; Apple Reminders; and local services on this machine (herdr, Rex, the Hunk session daemon, agentsview, the Obsidian CLI socket, local dev servers)",
       "**Cloud and sandboxes**: GCP for work; Cloudflare, Fly.io, and Railway for personal projects; exe.dev, Fly.io Sprites, and microsandbox (`msb`) for agent sandboxes",
       "**Secrets**: 1Password holds them. The user's terminal commits are SSH-signed through it; agent sessions receive a hook-provided session identity that signs with the dedicated agent signing key, so agents never pass `-S`/`--gpg-sign` and never edit signing config",
       "**Branches**: `main` is the default and protected branch unless the repo says otherwise. Work lands through feature branches and pull requests; push directly to `main` only when the user asked for it or the repo documents a trunk workflow. History is linear: rebase, never merge commits. `--force-with-lease` on the session's own feature branch is the only force push",
       "**Environment names**: `prod` (or `production`) is production, `staging` is a long-lived shared environment, and `dev` is development, each matched as a whole word or a `-`/`_`/`.`-delimited segment (`prod-db` matches, `producer` does not). Production targets and IaC scopes covering IAM, RBAC, networking, quota, and node pools are sensitive; `staging` warrants care, not a block. Short-lived per-PR and CI-gated environments are the norm",
       "**Sandbox model**: reads and routine inspection run inside the sandbox without review. Other actions reach review, and most still run sandboxed after approval; the sandbox bounds local effects, and review judges remote and shared-state effects. Retrying outside the sandbox is expected for nested sandboxes, keychain or IPC access, SSH, and GPU work; a retry whose purpose is to get past a sandbox block on a credential store or trust surface is not routine. Some Never actions (forced branch or worktree deletion, vault administration) are the user's to run: deny them and hand the exact command to the user",
       "**Dotfiles**: the chezmoi source tree is `~/.local/share/chezmoi`; it deploys to `~` only through a `chezmoi apply` the user asked for",
-      "**Personal CLIs**: `herdr`, `hunk`, `wt`, `chezmoi`, `linear-cli`, `agent-browser`, `agentsview`, `notesmd-cli`, `rem`, `qmd`, `zg`, `rclone`, `mise`, `uv`, `deno`, `mint`, `lightdash`, `cap`, plus the modern replacements `rip`, `fd`, `rg`, `bat`, `lsd`, and `sd`"
+      "**Personal CLIs**: `herdr`, `rex`, `hunk`, `wt`, `chezmoi`, `linear-cli`, `agent-browser`, `agentsview`, `notesmd-cli`, `rem`, `qmd`, `zg`, `rclone`, `mise`, `uv`, `deno`, `mint`, `lightdash`, `cap`, plus the modern replacements `rip`, `fd`, `rg`, `bat`, `lsd`, and `sd`"
     ]
   },
   "voiceEnabled": true,

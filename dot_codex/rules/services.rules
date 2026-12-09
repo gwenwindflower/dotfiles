@@ -226,6 +226,70 @@ prefix_rule(
 )
 
 prefix_rule(
+    pattern = ["rex", ["new", "run", "split", "send", "send-key", "do"]],
+    decision = "prompt",
+    justification = "Rex panes run on the host outside the sandbox; launch programs and send input only for the task, in panes the session created or the user named.",
+    match = ["rex run -- npm test", "rex split -b block:1 --focus=false", "rex send -b block:1 ls", "rex send-key -b block:1 enter"],
+    not_match = ["rex capture -b block:1 --trim", "rex block ls --json"],
+)
+
+prefix_rule(
+    pattern = ["rex", ["window", "session", "block"], ["new", "send", "send-key", "call"]],
+    decision = "prompt",
+    justification = "Rex panes run on the host outside the sandbox; launch programs and send input only for the task.",
+    match = ["rex window new feat-x -- claude go", "rex block call -b block:1 process"],
+    not_match = ["rex window ls --json", "rex session inspect --json"],
+)
+
+prefix_rule(
+    pattern = ["rex", "api", "call"],
+    decision = "prompt",
+    justification = "Raw Rex API calls are judged as the equivalent command: floating layers for the session's agents are routine; anything that runs a program carries host authority.",
+    match = ["rex api call -s block:1 session.new_layer -"],
+    not_match = ["rex api list", "rex api describe session.new_layer --json"],
+)
+
+prefix_rule(
+    pattern = ["rex", ["kill", "focus", "cp", "forward", "fwd", "server", "config", "login-server", "terminfo"]],
+    decision = "prompt",
+    justification = "Closing sessions can end other work, and focus, forwarding, and Rex administration need the user's request.",
+    match = ["rex kill session:1", "rex focus 2", "rex forward ssh-agent"],
+    not_match = ["rex whoami --json", "rex ls --json"],
+)
+
+prefix_rule(
+    pattern = ["rex", "open"],
+    decision = "prompt",
+    justification = "Opening a page or file on the user's screen is routine when the task needs them to see it, such as a local dev preview or a sign-in.",
+    match = ["rex open http://localhost:3000", "rex open report.pdf"],
+    not_match = ["rex ls --json"],
+)
+
+prefix_rule(
+    pattern = ["rex", "skill", ["setup", "remove"]],
+    decision = "prompt",
+    justification = "Installing or removing Rex's skill and hooks changes agent config; it needs the user's request.",
+    match = ["rex skill setup"],
+    not_match = ["rex skill show", "rex skill status"],
+)
+
+prefix_rule(
+    pattern = ["rex", ["window", "session", "block", "client"], ["close", "kill", "focus", "move"]],
+    decision = "prompt",
+    justification = "Closing or moving tabs and sessions can disturb other work, and focus belongs to the user; act on what the session created or the user named.",
+    match = ["rex window close window:1", "rex block close block:1", "rex session kill s", "rex window focus 2"],
+    not_match = ["rex window rename window:1 Review"],
+)
+
+prefix_rule(
+    pattern = ["rex", "hosts", ["add", "edit", "remove"]],
+    decision = "prompt",
+    justification = "Host changes alter where Rex can run commands; they need the user's request.",
+    match = ["rex hosts add box ssh://box"],
+    not_match = ["rex hosts list", "rex hosts check"],
+)
+
+prefix_rule(
     pattern = [["codex", "claude"], ["mcp", "plugin", "features", "config"], ["add", "remove", "enable", "disable", "set", "install", "uninstall"]],
     decision = "prompt",
     justification = "Agent MCP, plugin, and feature changes are a trust surface that changes only on the user's request.",
