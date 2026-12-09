@@ -12,6 +12,10 @@ Levels are defined in [agent configuration](../agent-config.md#permission-levels
 | Local writes (`add`, `commit`, `stash`, `switch` to an existing branch, `branch -d`, a clean rebase onto `main`, `merge --ff-only`) | `sandboxed-unruled` | `host-allowed` in Codex through `git.rules`. |
 | Remote sync (`fetch`, `pull`, `clone`, `ls-remote`, `submodule update`, `gh repo clone`, `gh pr checkout`) | `host-allowed` | SSH runs through the 1Password agent on the host. |
 | Worktrunk lifecycle (`wt switch`, `shift`, `copy`, `list`, `status`, `merge`, `remove`, `step`, `config show`, `hook show`) | `host-allowed` | Sibling worktrees, shared `.git`, hooks, and approvals live on the host. |
+| `gh stack` core workflow (`view`, `init`, `add`, `checkout`, `up`, `down`, `top`, `bottom`, `trunk`, `rebase`, `push`, `sync`, `submit`) | `host-allowed` | Cascades rebase every worktree that holds a layer, and pushes are per-branch `--force-with-lease` to stack branches only, never the trunk. |
+| `gh stack unstack`, `link`, `modify`, `switch`, `alias`, `feedback` | `auto-reviewed` | `unstack` drops the grouping on GitHub; `modify` and `switch` are interactive. |
+| `gh stack merge` | `auto-reviewed` (on request) | Same authority as `gh pr merge`. |
+| `gh stack rebase`/`sync` with `--accept-base-change` | `user-reviewed` | Drops commits from a retargeted base that never merged. |
 | Normal push to a non-protected branch | `auto-reviewed` | The reviewer resolves the real destination from refspecs and push config. |
 | Complex rebase (`-i`, `--onto`, `--root`, `--exec`), plain branch creation (`switch -c`, `checkout -b`), direct `git worktree add`/`move`/`remove`/`prune`, remote edits | `auto-reviewed` | Branches start as worktrees through `wt switch -c`. |
 | `push --force-with-lease` to the session's own branch, push to `main` or a protected branch | `auto-reviewed` (on request) | |
@@ -44,6 +48,8 @@ Global branching aliases wrap `wt switch [-c]` for a particular starting state:
 - `wt copy [-c] <branch>` copies staged, unstaged, and untracked changes to the destination and switches to it, preserving the source.
 - `wt shift [-c] <branch>` moves those changes to the destination and switches to it, leaving the source clean after success.
 
+Stacked PRs on worktrees go through `gh stack`, which adopts branches in any worktree and cascades rebases, syncs, and pushes across them in one host command. The `project-management` skill's `gh-stack` doc carries the workflow.
+
 Use `-c`/`--create` to create a branch, or omit it for an existing branch or worktree. `--base @` creates from the current HEAD; Worktrunk otherwise uses the default branch. The aliases use Git stash and reserve `--execute` for restoring changes. If switching or applying fails, the stash remains available for manual recovery.
 
 An alias added to `symsources/worktrunk/config.toml` reaches review until both configs list it beside `shift` and `copy`.
@@ -62,8 +68,8 @@ Use `gh`, read before writing, and verify changed destinations. Confidential pro
 
 | Harness | Mechanism and limits |
 | --- | --- |
-| Claude Code | `host-allowed` families are excluded with a matching allow; `git push` is excluded without one, since SSH needs the host. Every other `auto-reviewed` family has no rule and reaches the classifier. Standard forms of bare force push, `branch -D`, forced worktree removal, auth, and global config are `ask`; standard forms of remote-ref deletion, mirror push, Worktrunk bypass flags, and signing are `denied`. Other shapes of these reach the classifier, whose Never section names them. |
-| Codex | `git.rules` allows inspection, local writes, remote sync, and Worktrunk lifecycle; prompts on discard forms, complex rebase, branch creation, `--no-verify`, worktree and remote mutations, `gh` writes, and `gh api`; forbids user-open and deny families. `git push` has no allow, so it fails in the sandbox and escalates to the reviewer. |
+| Claude Code | `host-allowed` families are excluded with a matching allow; `git push` is excluded without one, since SSH needs the host. Every other `auto-reviewed` family has no rule and reaches the classifier. Standard forms of bare force push, `branch -D`, forced worktree removal, `gh stack --accept-base-change`, auth, and global config are `ask`; standard forms of remote-ref deletion, mirror push, Worktrunk bypass flags, and signing are `denied`. Other shapes of these reach the classifier, whose Never section names them. |
+| Codex | `git.rules` allows inspection, local writes, remote sync, Worktrunk lifecycle, and the `gh stack` core workflow; prompts on discard forms, complex rebase, branch creation, `--no-verify`, worktree and remote mutations, `gh` writes including `gh stack merge`/`unstack`/`link`/`modify` and `--accept-base-change`, and `gh api`; forbids user-open and deny families. `git push` has no allow, so it fails in the sandbox and escalates to the reviewer. |
 | OpenCode | Ordered Bash patterns allow exact `git rebase main`, `git rebase origin/main`, `git rebase --continue`, and `git rebase --abort`; shared guidance requires ownership and recovery checks. Other rebases and pushes retain ask: this harness has no automatic evaluator or branch-protection-aware pattern. A broad push allow cannot express the target-dependent contract. Agent overrides preserve global safety rules; no process sandbox is supplied by command policy. |
 
 Prefix rules match canonical forms only. Later flags, `--flag=value` forms, leading `git -C`/`-c`, executable paths, wrappers, and `gh api` payloads need the reviewer's judgment, and static rules cannot see branch protection or ownership. Never reshape a command to avoid a rule; a non-match is not authorization.

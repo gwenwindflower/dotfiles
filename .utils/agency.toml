@@ -711,3 +711,23 @@ expect = "prompt"
 [[rule]]
 cmd = "rex window close window:1"
 expect = "prompt"
+
+[[rule]]
+cmd = "gh stack sync"
+expect = "allow"
+
+[[rule]]
+cmd = "gh stack rebase --upstack"
+expect = "allow"
+
+[[rule]]
+cmd = "gh stack submit --auto"
+expect = "allow"
+
+[[rule]]
+cmd = "gh stack merge 42 --yes --squash"
+expect = "prompt"
+
+[[rule]]
+cmd = "gh stack sync --accept-base-change"
+expect = "forbidden"
