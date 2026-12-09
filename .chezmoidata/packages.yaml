@@ -168,6 +168,7 @@ packages:
           - vivid
           - wget
           - winline
+          - witr
           - woff2
           - worktrunk
           - xc
