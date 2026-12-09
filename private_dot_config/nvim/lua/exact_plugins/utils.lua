@@ -1,5 +1,97 @@
 -- TODO: set up projects and sessions tooling
 return {
+  -- rex navigation between splits
+  {
+    "baggiponte/rex-navigator.nvim",
+    main = "rex-navigator",
+    cond = (vim.env.REX_BLOCK or "") ~= "" and vim.env.HERDR_ENV ~= "1",
+    event = "VeryLazy",
+    keys = {
+      { "<C-h>", "<Plug>(RexNavigateLeft)", desc = "Navigate left" },
+      { "<C-j>", "<Plug>(RexNavigateDown)", desc = "Navigate down" },
+      { "<C-k>", "<Plug>(RexNavigateUp)", desc = "Navigate up" },
+      { "<C-l>", "<Plug>(RexNavigateRight)", desc = "Navigate right" },
+      -- { "<D-H>", "<Plug>(RexNavigateLeft)", desc = "Navigate left" },
+      -- { "<D-J>", "<Plug>(RexNavigateDown)", desc = "Navigate down" },
+      -- { "<D-K>", "<Plug>(RexNavigateUp)", desc = "Navigate up" },
+      -- { "<D-L>", "<Plug>(RexNavigateRight)", desc = "Navigate right" },
+    },
+    config = function()
+      -- rex-navigator passes REX_SESSION to -s, which accepts the owning pane's block ID.
+      vim.env.REX_SESSION = vim.env.REX_BLOCK
+      require("rex-navigator").setup()
+    end,
+  },
+  -- herdr splits integration
+  {
+    "lmilojevicc/herdr-splits.nvim",
+    -- For local development, swap the repo line for `dir = '/path/to/herdr-splits/local/plugin'`
+    cond = vim.env.HERDR_ENV == "1",
+    event = "VeryLazy",
+    build = ":lua require('herdr-splits').sync_herdr()",
+    opts = {
+      resize_keys = { left = "<C-left>", down = "<C-down>", up = "<C-up>", right = "<C-right>" },
+      auto_sync_herdr = true,
+    },
+    keys = {
+      {
+        "<C-h>",
+        function()
+          require("herdr-splits").move_cursor_left()
+        end,
+        desc = "Navigate left",
+      },
+      {
+        "<C-j>",
+        function()
+          require("herdr-splits").move_cursor_down()
+        end,
+        desc = "Navigate down",
+      },
+      {
+        "<C-k>",
+        function()
+          require("herdr-splits").move_cursor_up()
+        end,
+        desc = "Navigate up",
+      },
+      {
+        "<C-l>",
+        function()
+          require("herdr-splits").move_cursor_right()
+        end,
+        desc = "Navigate right",
+      },
+      {
+        "<C-left>",
+        function()
+          require("herdr-splits").resize_left()
+        end,
+        desc = "Resize left",
+      },
+      {
+        "<C-down>",
+        function()
+          require("herdr-splits").resize_down()
+        end,
+        desc = "Resize down",
+      },
+      {
+        "<C-up>",
+        function()
+          require("herdr-splits").resize_up()
+        end,
+        desc = "Resize up",
+      },
+      {
+        "<C-right>",
+        function()
+          require("herdr-splits").resize_right()
+        end,
+        desc = "Resize right",
+      },
+    },
+  },
   {
     "gwenwindflower/provisions.nvim",
     opts = {

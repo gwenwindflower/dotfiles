@@ -28,76 +28,6 @@ return {
       },
     },
   },
-  -- herdr splits integration
-  {
-    "lmilojevicc/herdr-splits.nvim",
-    -- For local development, swap the repo line for `dir = '/path/to/herdr-splits/local/plugin'`
-    cond = vim.env.HERDR_ENV == "1",
-    event = "VeryLazy",
-    build = ":lua require('herdr-splits').sync_herdr()",
-    opts = {
-      resize_keys = { left = "<C-left>", down = "<C-down>", up = "<C-up>", right = "<C-right>" },
-      auto_sync_herdr = true,
-    },
-    keys = {
-      {
-        "<C-h>",
-        function()
-          require("herdr-splits").move_cursor_left()
-        end,
-        desc = "Navigate left",
-      },
-      {
-        "<C-j>",
-        function()
-          require("herdr-splits").move_cursor_down()
-        end,
-        desc = "Navigate down",
-      },
-      {
-        "<C-k>",
-        function()
-          require("herdr-splits").move_cursor_up()
-        end,
-        desc = "Navigate up",
-      },
-      {
-        "<C-l>",
-        function()
-          require("herdr-splits").move_cursor_right()
-        end,
-        desc = "Navigate right",
-      },
-      {
-        "<C-left>",
-        function()
-          require("herdr-splits").resize_left()
-        end,
-        desc = "Resize left",
-      },
-      {
-        "<C-down>",
-        function()
-          require("herdr-splits").resize_down()
-        end,
-        desc = "Resize down",
-      },
-      {
-        "<C-up>",
-        function()
-          require("herdr-splits").resize_up()
-        end,
-        desc = "Resize up",
-      },
-      {
-        "<C-right>",
-        function()
-          require("herdr-splits").resize_right()
-        end,
-        desc = "Resize right",
-      },
-    },
-  },
   -- Yazi integration
   {
     "mikavilpas/yazi.nvim",
@@ -235,15 +165,14 @@ return {
     "folke/flash.nvim",
     keys = {
       {
-        -- I use C-space as tmux prefix
-        -- so add this as an alternate option for when I'm in tmux
-        "<M-space>",
+        -- Default is ctrl-space, my multiplexer prefix
+        "<M-S-.>",
         mode = { "n", "o", "x" },
         function()
           require("flash").treesitter({
             actions = {
-              ["<M-space>"] = "next",
-              ["<BS>"] = "prev",
+              ["<M-S-.>"] = "next",
+              ["<M-S-,>"] = "prev",
             },
           })
         end,
@@ -336,6 +265,7 @@ return {
   },
   {
     "sphamba/smear-cursor.nvim",
+    cond = not vim.env.REX_BLOCK or vim.env.REX_BLOCK == "",
     opts = {
       never_draw_over_target = true,
       hide_target_hack = true,
