@@ -27,12 +27,24 @@
 			"includes": [
 				"**/hex/settings.json",
 				"symsources/codex/keybindings.json",
-				"symsources/claude/settings.json"
+				"symsources/claude/settings.json",
+				"symsources/herdr-app/settings.json",
+				"private_dot_config/herdr-app/keys.json"
 			],
 			"formatter": {
 				"indentStyle": "space",
 				"indentWidth": 2,
 				"expand": "always"
+			}
+		},
+		{
+			"includes": [
+				"private_dot_config/private_karabiner/private_karabiner.json"
+			],
+			"formatter": {
+				"indentStyle": "tab",
+				"indentWidth": 1,
+				"expand": "auto"
 			}
 		}
 	]
