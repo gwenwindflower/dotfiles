@@ -60,9 +60,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/cloudflare/skills.git",
       "skillPath": "skills/cloudflare/SKILL.md",
-      "skillFolderHash": "600913aa4edcffe1cc389b8757b586979a13bc47",
+      "skillFolderHash": "6eb1e83fc674d5e52e56b61cf2873aa32eb44317",
       "installedAt": "2026-09-04T22:50:38Z",
-      "updatedAt": "2026-11-11T00:55:17Z"
+      "updatedAt": "2026-12-02T00:17:03Z"
     },
     "context-engineering": {
       "source": "gwenwindflower/dotfiles",
@@ -87,9 +87,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/lightdash/lightdash.git",
       "skillPath": "skills/developing-in-lightdash/SKILL.md",
-      "skillFolderHash": "9cd0e24e3523abee984a0fb6da300d9311061734",
+      "skillFolderHash": "3d40828e8296b922d6021f6b5fc6990fddff5ace",
       "installedAt": "2026-10-26T21:41:12Z",
-      "updatedAt": "2026-11-17T04:26:40Z"
+      "updatedAt": "2026-12-02T00:17:11Z"
     },
     "fish-shell": {
       "source": "gwenwindflower/dotfiles",
@@ -177,9 +177,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/kitlangton/scrawl.git",
       "skillPath": "skills/scrawl/SKILL.md",
-      "skillFolderHash": "afddc05003828078d088586e829c1938d3b731f9",
+      "skillFolderHash": "b0aabfc3ab4cf57c4d447d37728afd1aafa9821a",
       "installedAt": "2026-11-03T18:22:52Z",
-      "updatedAt": "2026-11-03T18:22:52Z"
+      "updatedAt": "2026-12-02T00:17:12Z"
     },
     "todos": {
       "source": "gwenwindflower/dotfiles",
