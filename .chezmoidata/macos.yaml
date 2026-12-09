@@ -63,5 +63,10 @@ macos:
     NSGlobalDomain:
       KeyRepeat: 2
       InitialKeyRepeat: 15
+      # "\0" clears the shortcut; Raycast owns window management.
+      NSUserKeyEquivalents:
+        Enter Full Screen: '\0'
+        Exit Full Screen: '\0'
+        Toggle Full Screen: '\0'
     com.apple.dock:
       autohide: true

@@ -27,7 +27,11 @@ log_step "System defaults"
 
 {{ range $domain, $keys := .macos.defaults -}}
 {{ range $key, $value := $keys -}}
-{{ if kindIs "bool" $value -}}
+{{ if kindIs "map" $value -}}
+{{ range $entry, $entryValue := $value -}}
+defaults write {{ $domain }} {{ $key }} -dict-add {{ $entry | squote }} {{ $entryValue | squote }}
+{{ end -}}
+{{ else if kindIs "bool" $value -}}
 defaults write {{ $domain }} {{ $key }} -bool {{ $value }}
 {{ else if kindIs "string" $value -}}
 defaults write {{ $domain }} {{ $key }} -string {{ $value | quote }}
