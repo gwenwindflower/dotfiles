@@ -280,6 +280,7 @@ packages:
         - nightlight
         - presenterm
         - samply
+        - tidy
       personal: []
       work: []
     uv:
