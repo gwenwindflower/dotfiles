@@ -42,6 +42,8 @@ bind --user -M insert alt-r "fresh -r"
 bind --user alt-r "fresh -r"
 bind --user -M insert super-R "fresh; commandline -f repaint"
 bind --user super-R "fresh; commandline -f repaint"
+bind --user -M insert shift-super-r "fresh; commandline -f repaint"
+bind --user shift-super-r "fresh; commandline -f repaint"
 bind --user -M insert alt-R "fresh; commandline -f repaint"
 bind --user alt-R "fresh; commandline -f repaint"
 bind --user -M insert ctrl-super-r "fresh -g; commandline -f repaint"
@@ -50,15 +52,13 @@ bind --user -M insert ctrl-alt-r "fresh -g; commandline -f repaint"
 bind --user ctrl-alt-r "fresh -g; commandline -f repaint"
 
 # print, list, pager
-bind --user -M insert super-p "commandline -r 'lsd -lAg .'; commandline -f execute"
-bind --user super-p "commandline -r 'lsd -lAg .'; commandline -f execute"
+bind --user -M insert super-l "commandline -r 'lsd -lAg .'; commandline -f execute"
+bind --user super-l "commandline -r 'lsd -lAg .'; commandline -f execute"
 # wrapping commands
-bind --user -M insert super-P _wrap_echo
-bind --user super-P _wrap_echo
+# bind --user -M insert super-P _wrap_echo
+# bind --user super-P _wrap_echo
 # 1Password env wrapper
 bind --user -M insert ctrl-o _wrap_op_interactive
 bind --user ctrl-o _wrap_op_interactive
-bind --user -M insert ctrl-super-o "_wrap_op_interactive -a"
-bind --user ctrl-super-o "_wrap_op_interactive -a"
 bind --user -M insert ctrl-alt-o "_wrap_op_interactive -a"
 bind --user ctrl-alt-o "_wrap_op_interactive -a"
