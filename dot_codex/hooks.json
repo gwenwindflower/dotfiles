@@ -20,6 +20,17 @@
           }
         ]
       }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/opt/homebrew/bin/leaf' hook codex # leaf-margin",
+            "timeout": 86400
+          }
+        ]
+      }
     ]
   }
 }

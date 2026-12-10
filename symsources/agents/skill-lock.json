@@ -109,6 +109,60 @@
       "installedAt": "2026-09-22T13:43:31Z",
       "updatedAt": "2026-10-06T03:49:36Z"
     },
+    "leaf": {
+      "source": "DeepanshuMishraa/leaf",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/DeepanshuMishraa/leaf.git",
+      "skillPath": "skills/leaf/SKILL.md",
+      "skillFolderHash": "51e3e75e4b644880ff0cad161e9b1969e58db5ba",
+      "installedAt": "2026-12-10T01:01:42Z",
+      "updatedAt": "2026-12-10T01:01:42Z"
+    },
+    "leaf-config": {
+      "source": "DeepanshuMishraa/leaf",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/DeepanshuMishraa/leaf.git",
+      "skillPath": "skills/leaf-config/SKILL.md",
+      "skillFolderHash": "4386fce2ec16a080933f2f01396066c5367c65c3",
+      "installedAt": "2026-12-10T01:01:42Z",
+      "updatedAt": "2026-12-10T01:01:42Z"
+    },
+    "leaf-design": {
+      "source": "DeepanshuMishraa/leaf",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/DeepanshuMishraa/leaf.git",
+      "skillPath": "skills/leaf-design/SKILL.md",
+      "skillFolderHash": "74d2fb9f458da10084623c69da3e6469c56f6e5c",
+      "installedAt": "2026-12-10T01:01:42Z",
+      "updatedAt": "2026-12-10T01:01:42Z"
+    },
+    "leaf-plan": {
+      "source": "DeepanshuMishraa/leaf",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/DeepanshuMishraa/leaf.git",
+      "skillPath": "skills/leaf-plan/SKILL.md",
+      "skillFolderHash": "157f38ea4529c8fd53ec9f3f33350bf325df8c23",
+      "installedAt": "2026-12-10T01:01:42Z",
+      "updatedAt": "2026-12-10T01:01:42Z"
+    },
+    "leaf-review": {
+      "source": "DeepanshuMishraa/leaf",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/DeepanshuMishraa/leaf.git",
+      "skillPath": "skills/leaf-review/SKILL.md",
+      "skillFolderHash": "d12e93a9f8571ee587321332fdb0753645e72d5d",
+      "installedAt": "2026-12-10T01:01:42Z",
+      "updatedAt": "2026-12-10T01:01:42Z"
+    },
+    "leaf-sim": {
+      "source": "DeepanshuMishraa/leaf",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/DeepanshuMishraa/leaf.git",
+      "skillPath": "skills/leaf-sim/SKILL.md",
+      "skillFolderHash": "631bd3f3a836c040208501ea8dd2402fdb00d1eb",
+      "installedAt": "2026-12-10T01:01:42Z",
+      "updatedAt": "2026-12-10T01:01:42Z"
+    },
     "learning-mode": {
       "source": "gwenwindflower/dotfiles",
       "sourceType": "github",

@@ -338,7 +338,7 @@ enabled = true
 trusted_hash = "sha256:8d40b7e36f39d71f96c35538c0ff9b50709b7c67e550e3866621ff25e2cb1b1b"
 [hooks.state."/Users/winnie/.codex/hooks.json:stop:0:0"]
 enabled = true
-trusted_hash = "sha256:d54c9f2b224964fbdf3781415e5be68f2d92f0be2d413ef527f679c06559603a"
+trusted_hash = "sha256:04c5c11c3d6eded3bc7ee6627c6f569efc81d97035d820e4c524dfc641d69d94"
 [hooks.state."/Users/winnie/.codex/hooks.json:user_prompt_submit:0:0"]
 enabled = true
 trusted_hash = "sha256:8ea1302cbe5790e03a4ef2956313c1dd48a55600551e062ee61c3b629e2a39d1"
