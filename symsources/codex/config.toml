@@ -53,7 +53,6 @@ stop = ["x", "shift-x"]
 
 [features]
 hooks = true
-multi_agent = true
 terminal_resize_reflow = true
 external_migration = true
 prevent_idle_sleep = true
