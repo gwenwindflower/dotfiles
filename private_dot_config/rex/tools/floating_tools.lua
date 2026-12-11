@@ -44,5 +44,5 @@ end
 
 floating_tool("floating_yazi", "Open Yazi", { "yazi" })
 floating_tool("floating_lazygit", "Open Lazygit", { "lazygit" })
-floating_tool("floating_worktree", "Switch Worktree", { "wt", "switch", "-x", "fish" })
+require("plugins.worktrunk.init").setup()
 floating_tool("apply_dotfiles", "Apply Dotfiles", { home .. "/.config/herdr/apply-dotfiles" }, home)
