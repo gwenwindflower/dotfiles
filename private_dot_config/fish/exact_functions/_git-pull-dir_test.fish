@@ -1,4 +1,4 @@
-function git-pull-dir_test
+function _git-pull-dir_test
     set -l root (mktemp -d)
     or return 1
     set -l start "$PWD"

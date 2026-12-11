@@ -1,4 +1,4 @@
-function af_test
+function _af_test
     abbr --add native_abbr "echo native"
     abbr --add dbbs "uv run dbt build -s"
     abbr --add am_active "echo duplicate"

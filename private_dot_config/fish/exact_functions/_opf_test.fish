@@ -1,4 +1,4 @@
-function opf_test --description "Test global 1Password environment selection actions"
+function _opf_test --description "Test global 1Password environment selection actions"
     set -l functions_dir (path dirname (status filename))
     source $functions_dir/opf.fish
 

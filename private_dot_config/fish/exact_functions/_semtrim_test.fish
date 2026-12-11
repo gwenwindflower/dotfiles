@@ -1,4 +1,4 @@
-function semtrim_test -d "Test semantic version component selection"
+function _semtrim_test -d "Test semantic version component selection"
     set -l functions_dir (path dirname (status filename))
     source $functions_dir/semtrim.fish
 

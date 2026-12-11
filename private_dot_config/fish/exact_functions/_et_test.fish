@@ -1,4 +1,4 @@
-function et_test -d "Test exe.dev VM profile selection and bootstrap"
+function _et_test -d "Test exe.dev VM profile selection and bootstrap"
     set -l functions_dir (path dirname (status filename))
     source $functions_dir/et.fish
 

@@ -1,4 +1,4 @@
-function uvpyc_test -d "Test Python patch upgrades and cleanup"
+function _uvpyc_test -d "Test Python patch upgrades and cleanup"
     set -l functions_dir (path dirname (status filename))
     if not test -f $functions_dir/uvpyc.fish
         printf 'not ok - uvpyc is not implemented\n'

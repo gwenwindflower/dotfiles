@@ -1,4 +1,4 @@
-function logirl_print_test -d "Visual reference and test suite for logirl message types"
+function _logirl_print_test -d "Visual reference and test suite for logirl message types"
     echo (set_color --bold)"════════════════════════════════════════════════════════"(set_color normal)
     echo (set_color --bold --italic)"                 logirl Visual Reference  "(set_color normal)
     echo (set_color --bold)"════════════════════════════════════════════════════════"(set_color normal)

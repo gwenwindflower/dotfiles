@@ -18,13 +18,13 @@ logirl error "File not found"
 
 ## Quick Start
 
-Use the `logirl_print_test` function to see a quick reference of all message types, which also functions as an easy test to verify `logirl` is working correctly:
+Use the `_logirl_print_test` function to see a quick reference of all message types, which also functions as an easy test to verify `logirl` is working correctly:
 
 ```fish
-logirl_print_test
+_logirl_print_test
 ```
 
-When making changes to logirl, use this to test via `fish -c "logirl_print_test"`, instead of manually running a bunch of individual bash calls in a row.
+When making changes to logirl, use this to test via `fish -c "_logirl_print_test"`, instead of manually running a bunch of individual bash calls in a row.
 
 ## Core Message Types
 
@@ -461,6 +461,6 @@ Each type has exactly ONE format. No customization. This creates consistency acr
 
 When making updates to the `logirl` function itself, remember to take care of the rest of the ecosystem:
 
-1. Use the `logirl_print_test` function to verify all message types render correctly
+1. Use the `_logirl_print_test` function to verify all message types render correctly
 2. Update the test function as needed when adding new types or options
 3. Update this document and any references in the fish-function-development Skill to reflect changes

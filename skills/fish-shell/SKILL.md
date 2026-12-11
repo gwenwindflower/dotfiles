@@ -17,7 +17,7 @@ Fish is not bash. Different syntax (`test` over `[[ ]]`, `(cmd)` over `$(cmd)`),
 
 You're in bash. Run fish via subshell: `fish -c "<commands>"`. New `.fish` files are picked up automatically by each new subshell after `chezmoi apply` — no reload needed. Shell side effects can be destructive, so prefer asking the user to test interactive features rather than self-validating.
 
-Add tests only for Fish functions with substantial branching, parsing, state handling, or external integration. Co-locate them as `functions/<name>_test.fish`, define the matching `<name>_test` function, and run it in a fresh Fish subshell.
+Add tests only for Fish functions with substantial branching, parsing, state handling, or external integration. Co-locate them as `functions/_<name>_test.fish`, define the matching `_<name>_test` function to keep it out of normal function autocomplete, and run it in a fresh Fish subshell.
 
 ## Jobs to be done
 
