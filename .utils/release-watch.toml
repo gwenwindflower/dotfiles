@@ -1,0 +1,86 @@
+[[tool]]
+id = "gh"
+name = "GitHub CLI"
+kind = "github"
+repo = "cli/cli"
+tags = ["cli", "git", "dev-tools"]
+
+[[tool]]
+id = "mise"
+name = "mise"
+kind = "github"
+repo = "jdx/mise"
+notes_url_template = "https://raw.githubusercontent.com/jdx/mise/main/release-notes/{version}.md"
+display_url = "https://github.com/jdx/mise/blob/main/release-notes/{version}.md"
+tags = ["cli", "toolchains", "dev-tools"]
+
+[[tool]]
+id = "claude-code"
+name = "Claude Code"
+kind = "markdown"
+url = "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md"
+display_url = "https://code.claude.com/docs/en/changelog"
+tags = ["agents", "cli", "dev-tools"]
+
+[[tool]]
+id = "bun"
+name = "Bun"
+kind = "github"
+repo = "oven-sh/bun"
+tags = ["javascript", "toolchains", "dev-tools"]
+
+[[tool]]
+id = "fish"
+name = "Fish shell"
+kind = "github"
+repo = "fish-shell/fish-shell"
+tags = ["shell", "cli", "dev-tools"]
+
+[[tool]]
+id = "neovim"
+name = "Neovim"
+kind = "github"
+repo = "neovim/neovim"
+tags = ["editor", "dev-tools"]
+
+[[tool]]
+id = "uv"
+name = "uv"
+kind = "github"
+repo = "astral-sh/uv"
+tags = ["python", "toolchains", "dev-tools"]
+
+[[tool]]
+id = "chezmoi"
+name = "chezmoi"
+kind = "github"
+repo = "twpayne/chezmoi"
+tags = ["dotfiles", "cli", "dev-tools"]
+
+[[tool]]
+id = "yazi"
+name = "Yazi"
+kind = "github"
+repo = "sxyazi/yazi"
+tags = ["terminal", "cli", "dev-tools"]
+
+[[tool]]
+id = "worktrunk"
+name = "Worktrunk"
+kind = "github"
+repo = "max-sixty/worktrunk"
+tags = ["git", "agents", "cli"]
+
+[[tool]]
+id = "starship"
+name = "Starship"
+kind = "github"
+repo = "starship/starship"
+tags = ["shell", "terminal", "dev-tools"]
+
+[[tool]]
+id = "fzf"
+name = "fzf"
+kind = "github"
+repo = "junegunn/fzf"
+tags = ["terminal", "cli", "dev-tools"]

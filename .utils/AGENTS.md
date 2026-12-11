@@ -6,29 +6,24 @@ that matures into a proper project graduates to its own repo.
 
 ## Stack
 
-- **Runtime:** Deno (use `jsr:@std/*` for stdlib, no `node_modules`)
-- **CLI framework:** Single-command tools are standalone scripts. Reach for
-  [Cliffy](https://cliffy.io) when a tool needs subcommands
-- **Tests:** Colocated as `<tool>_test.ts`, run via the custom suite runner
-  (`deno task test`)
-- **Tasks:** Register common invocations in `deno.json` tasks — the goal is
-  `deno task <verb>` from this directory
+- **Runtime:** Bun for new tools, using native APIs and built-in parsers where they fit. Existing Deno tools keep their current runtime until migrated deliberately.
+- **CLI framework:** Start with a standalone script and direct argument parsing. Add a framework when the command surface warrants it.
+- **Tests:** Colocate as `<tool>_test.ts`. Run Bun suites with `bun test <tool>_test.ts`; existing Deno suites use `deno task test:<tool>`.
+- **Tasks:** Register repeated Bun commands only when direct invocation becomes cumbersome. Existing Deno tasks remain in `deno.json`.
 
 ## Conventions
 
 - One file per tool unless complexity demands splitting
-- Shebangs use `#!/usr/bin/env -S deno run --allow-read ...` with minimal
-  permissions
+- Bun shebangs use `#!/usr/bin/env bun`; Deno tools retain their minimal-permission shebangs.
 - Glob inputs should work (tools process multiple files by default)
 - Three output modes when applicable: **fix** (write in-place), **check** (lint,
   exit 1 on issues), **dry-run** (stdout preview)
 - Helpful errors: show the file path, line number, and what went wrong
-- **Export pure functions, guard `main()`** with
-  `if (import.meta.main) { main(); }` so the tool is importable from tests
+- **Export pure functions, guard `main()`** with `if (import.meta.main) { main(); }` so the tool is importable from tests.
 
 ## Testing
 
-Tests live alongside each tool as `<tool>_test.ts`. The pattern:
+Existing Deno tests live alongside each tool as `<tool>_test.ts`. Their pattern:
 
 1. Each tool exports its pure functions (parsing, transforming, validation)
 2. The test file imports those functions and asserts behavior with `Deno.test` +
@@ -46,9 +41,7 @@ deno task test tables       # filter to suites with "tables" in label
 deno task test:tables       # run a single suite directly
 ```
 
-Adding a new tool: create `<tool>_test.ts`, then add a `test:<tool>` task to
-`deno.json` with the minimum permissions that suite needs. The runner picks it
-up automatically — no runner edit required.
+For a Deno tool, create `<tool>_test.ts` and add a `test:<tool>` task to `deno.json` with the minimum permissions it needs. The runner picks it up automatically. For a Bun tool, use `bun:test` in `<tool>_test.ts` and run the suite directly.
 
 `scripts/test.ts` is the canonical copy of the runner the `deno` skill ships as
 `skills/deno/assets/test.ts`. Improve it here, then copy it over the skill
@@ -71,3 +64,4 @@ One reference doc per tool in `.utils/docs/` — load only what's relevant to th
 - `skillet.md` — diff upstream skills against distilled baselines, save deployed skill edits
 - `sprite-bootstrap.md` — bootstrap a fresh Fly.io Sprite from the dotfiles repo
 - `termshot.md` — styled termframe SVG/PNG capture with configurable backgrounds
+- `release-watch.md` — tracked release notes and per-tool cursors
