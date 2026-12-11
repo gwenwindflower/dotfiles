@@ -34,8 +34,7 @@ Screenshot, snapshot, PDF, and close operations are fine on any profile, includi
 
 `terminal-browser` is the go-to browser for showing Winnie a page inside the terminal: a dev server, a rendered HTML file, a GitHub or Linear page next to the conversation. It renders a real Chromium page in a pane and shares one profile signed in as Winnie. `agent-browser` stays the tool for any page an agent reads or drives itself.
 
-- Show a page by running `"$BROWSER" <url>`. In a Rex pane that opens a leaf browser pane beside the focused pane; elsewhere it opens `terminal-browser`. A bare port (`localhost:3000`) or a path to an HTML file works as the URL.
-- Open a page directly with `terminal-browser open <url> --split right` when `$BROWSER` isn't set. Without `--split` it takes over the current pane.
+- Show a page with `terminal-browser open <url> --split right`, which opens it in a pane beside yours in Rex and Kitty. Without `--split` it takes over your own pane. A bare port (`localhost:3000`) or a path to an HTML file works as the URL.
 - Leave every other `terminal-browser` command to Winnie, including `action`, `ls`, `config`, and `clear-browsing-data`. Driving her signed-in browser acts as her on every site she's logged in to.
 
 For anything not covered here, read `terminal-browser <command> --help`, then the [docs](https://terminal-browser.com) or the [repo](https://github.com/zenbu-labs/terminal-browser).
