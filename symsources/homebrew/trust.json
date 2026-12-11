@@ -30,7 +30,6 @@
   "trustedcasks": [
     "anomalyco/tap/hex",
     "anthropics/tap/ant",
-    "crmne/tap/spotifast",
-    "szamowski-dev/tap/hora"
+    "crmne/tap/spotifast"
   ]
 }

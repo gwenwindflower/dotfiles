@@ -22,7 +22,6 @@ packages:
           - sassman/tap
           - supermodellabs/tap
           - superradcompany/tap
-          - szamowski-dev/tap
           - yakitrak/yakitrak
         personal: []
         work:
@@ -230,7 +229,7 @@ packages:
           - herdr-app
           - hex
           - homerow
-          - hora
+          - hora-calendar
           - ia-markdown-dictionary
           - ia-presenter
           - karabiner-elements
