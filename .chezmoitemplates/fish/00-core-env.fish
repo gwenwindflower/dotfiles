@@ -14,6 +14,15 @@ set -gx SHELL (command --search fish)
 #  Editor
 set -gx EDITOR nvim
 
+#  Terminal browser
+## Inside Rex, pages open in a leaf browser pane beside the focused pane
+set -gx BROWSER terminal-browser
+{{- if eq .chezmoi.os "darwin" }}
+if set -q REX_BLOCK
+    set -gx BROWSER rex-link-open
+end
+{{- end }}
+
 #  GPG
 set -gx GPG_TTY (tty)
 
