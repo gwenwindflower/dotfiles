@@ -1,0 +1,41 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+# Builds ~/Applications/Rex Link Opener.app, the app Finicky hands Rex links to.
+# Finicky can only open links with an app, so this applet passes each one to rex-link-open.
+
+set -euo pipefail
+
+{{ template "script-log.sh" }}
+
+log_step "Rex Link Opener"
+
+app="$HOME/Applications/Rex Link Opener.app"
+src=$(mktemp -d)
+trap 'rm -rf "$src"' EXIT
+
+cat >"$src/main.applescript" <<'APPLESCRIPT'
+on open location theURL
+	do shell script quoted form of (POSIX path of (path to home folder) & ".local/bin/rex-link-open") & " " & quoted form of theURL & " >/dev/null 2>&1 &"
+end open location
+APPLESCRIPT
+
+mkdir -p "$HOME/Applications"
+rm -rf "$app"
+osacompile -o "$app" "$src/main.applescript"
+
+/usr/libexec/PlistBuddy \
+  -c "Add :CFBundleIdentifier string com.gwenwindflower.rex-link-opener" \
+  -c "Add :LSUIElement bool true" \
+  -c "Add :CFBundleURLTypes array" \
+  -c "Add :CFBundleURLTypes:0 dict" \
+  -c "Add :CFBundleURLTypes:0:CFBundleURLName string Web links" \
+  -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes array" \
+  -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string http" \
+  -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:1 string https" \
+  "$app/Contents/Info.plist"
+
+codesign --force --sign - "$app"
+/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$app"
+
+log_success "Built $app"
+{{ end -}}

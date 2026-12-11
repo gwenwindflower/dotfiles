@@ -1,4 +1,5 @@
 require("actions.open_project")
+require("actions.browser_pane")
 require("tools.floating_tools")
 require("keys.keybinds")
 require("modes.resize")

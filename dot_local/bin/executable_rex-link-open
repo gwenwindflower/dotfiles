@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# rex-link-open — open a URL in a browser pane beside the focused Rex pane.
+#
+# Usage: rex-link-open URL
+#
+# Runs the open_in_browser_pane action on the connected Rex Mac app. When no
+# app is connected or the action fails, the URL opens in Crest instead and the
+# reason is appended to $XDG_STATE_HOME/rex-link-open.log.
+#
+# Finicky hands links clicked in Rex to Rex Link Opener.app, which calls this.
+# It is also $BROWSER inside Rex panes.
+
+set -uo pipefail
+
+url=${1:?usage: rex-link-open URL}
+rex="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex"
+log="${XDG_STATE_HOME:-$HOME/.local/state}/rex-link-open.log"
+
+client=$("$rex" client ls --json 2>/dev/null | /usr/bin/jq -r '
+  [.clients[]? | select(.info.kind == "app" and .info.platform == "macos"
+                         and .connection_state == "connected") | .client_id][0] // empty')
+
+if [[ -z "$client" ]]; then
+  err="no Rex app connected"
+elif err=$("$rex" -C "$client" --timeout 30s "do" open_in_browser_pane "url=$url" 2>&1 >/dev/null); then
+  exit 0
+fi
+
+mkdir -p "$(dirname "$log")"
+printf '%s fell back to Crest for %s: %s\n' "$(date '+%F %T')" "$url" "$err" >>"$log"
+exec open -b com.pauldavis.crest "$url"
