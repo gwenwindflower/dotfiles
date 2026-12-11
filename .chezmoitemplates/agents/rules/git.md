@@ -12,6 +12,7 @@ Closes #123
 Co-Authored-By: <Agent Name> <agent email>
 ```
 
+- **Commit when the work is confirmed.** Don't commit mid-task on your own; wait until Winnie confirms the work looks good, so review changes land in the right commit instead of as fixups and rebases. Commit as you go when she asks, or on a branch or worktree that will land as a squash PR, where atomic commits are safe.
 - **Group by purpose, not files.** Plan commits before staging: one commit is one set of purpose-related changes. A subject that needs "and" or won't fit the limit is likely two commits. Split before committing: squashing overly granular commits is easy, splitting mashed-together ones is not, and fixing pushed history is painful.
 - **Subject:** imperative, specific, no period. Aim under 60 chars; 70 is a hard limit so `git log` views scan cleanly.
 - **Scope:** the component that changed, such as a package, tool, or skill. A broad scope can take a `/<sub-scope>` when used consistently: `feat(agents/skills): define local CI in project workflows`.
