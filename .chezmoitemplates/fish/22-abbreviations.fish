@@ -237,7 +237,9 @@ abbr --add zgi zg index
 abbr --add zgs zg status
 abbr --add zgsv zg server
 ### agent-browser
-abbr --add abro agent-browser
+abbr --add abr agent-browser
+### terminal-browser
+abbr --add tbr terminal-browser
 ### agentsview
 abbr --add agv agentsview
 # obsiidian and notes
