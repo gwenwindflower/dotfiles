@@ -194,7 +194,12 @@ The prefix is stripped on deploy, so `dot_claude/exact_hooks/` still produces `~
 
 ### Nerd Font icons
 
-Several files contain Nerd Font glyphs (starship.toml, yazi theme.toml, tmux statusline.conf, pane-icon.sh, nvim dashboard-art.lua, kitty.conf, herdr's heraldr plugin icon conf). **Do not Edit these files without taking precautions** — the Edit tool corrupts icon bytes; BMP private-use glyphs (U+E000 range) are also stripped from agent-authored Write content. Heraldr reads icons from its `icons.conf` manifest, which is hand-edited only — an agent needing to change it must move existing glyph bytes programmatically (script/sed), never type them; in code (e.g. heraldr's Rust tests) spell glyphs as escapes (`\u{e62b}`), never literals. Use `cp` or Write from a full file read instead. For targeted edits you can give the user a snippet to manually edit themselves.
+Several files contain Nerd Font glyphs (starship.toml, yazi theme.toml, tmux statusline.conf, pane-icon.sh, nvim dashboard-art.lua, kitty.conf, the fish fragments, herdr's heraldr plugin icon conf).
+
+- **Glyphs in the BMP private-use range (U+E000–U+F8FF) are stripped from any text an agent writes.** They can't appear in Edit's old or new text or in Write content, so an Edit touching a line that holds one fails to match or drops the glyph.
+- **Edit is safe around them.** When neither side of the replacement contains a BMP glyph, the rest of the file keeps its bytes. Glyphs at U+F0000 and above (the newer `nf-md` icons) survive in agent-written text.
+- **To change a line that holds a BMP glyph,** move the existing bytes with a script (`sd`, `sed`) without typing the glyph, or give the user a snippet to apply. Never rewrite these files whole with Write.
+- Heraldr's `icons.conf` manifest is hand-edited only. In code such as heraldr's Rust tests, spell glyphs as escapes (`\u{e62b}`), never literals.
 
 ### Fish config assembly
 

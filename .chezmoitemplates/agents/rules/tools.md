@@ -88,4 +88,4 @@ When an Edit/Write/apply patch fails to match the current content, re-read the a
 
 Do not force a failed edit through a shell command, one-off script, whole-file replacement, or alternate write path. If the edit tool still fails after a corrected retry, the file is locked, or the intended change cannot be reconciled safely with the current content, pause, explain the problem, and ask how to proceed.
 
-Nerd Font/devicon files are especially risky: direct edits can corrupt glyph bytes. If a file contains those icons, give the user a precise snippet to apply, or copy the file whole with `cp`.
+Nerd Font glyphs in the U+E000–U+F8FF range are stripped from text you write, so an edit whose old or new text holds one fails to match or corrupts it. Edit freely around them. For a line that holds one, move the existing bytes with a script or give the user a snippet to apply, and never rewrite such a file whole.
