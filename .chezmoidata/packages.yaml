@@ -143,6 +143,7 @@ packages:
           - sevenzip
           - sheets
           - slides
+          - snitch
           - spotify_player
           - starship
           - stripe-cli
@@ -176,7 +177,6 @@ packages:
         personal:
           - exercism
           - fennel
-          - snitch
           - yt-dlp
         work:
           - maple
