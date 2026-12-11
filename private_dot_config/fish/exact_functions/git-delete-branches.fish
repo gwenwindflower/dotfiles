@@ -1,24 +1,37 @@
 function git-delete-branches -d "Preview and delete local branches matching a ripgrep pattern"
-    argparse h/help x/execute f/force -- $argv
+    argparse h/help c/common x/execute f/force -- $argv
     or return
 
+    set -l common_prefixes autopilot/ backup/ checkpoint/ claude/ codex/ copilot/ safety/
     if set -q _flag_help
-        echo "Preview matching local branches and confirm before deleting."
-        printf "\nUsage: git delete-branches [OPTIONS] [--] PATTERN\n\n"
-        printf '  %-16s %s\n' '-x, --execute' 'Delete the listed branches without prompting' \
+        echo "Preview local branches matching any supplied ripgrep pattern and confirm before deleting."
+        printf "\nUsage: git delete-branches [OPTIONS] [--] [PATTERN ...]\n\n"
+        printf '  %-16s %s\n' '-c, --common' "Include branches beginning with "(string join ', ' $common_prefixes) \
+            '-x, --execute' 'Delete the listed branches without prompting' \
             '-f, --force' 'Allow deletion of unmerged branches (git branch -D)' \
             '-h, --help' 'Show usage'
-        printf "\n  git delete-branches -f '^(autopilot/|backup/stack-b)'\n"
+        printf "\n  git delete-branches --common '^scratch/' '^experiment/'\n"
         return 0
     end
-    if test (count $argv) -ne 1; or test -z "$argv[1]"
-        echo "Expected one nonempty ripgrep pattern. See git delete-branches -h." >&2
+    if not set -q _flag_common; and not set -q argv[1]
+        echo "A pattern must be supplied unless --common is used. See git delete-branches -h." >&2
         return 2
+    end
+    set -l patterns
+    if set -q _flag_common
+        set -a patterns -e '^('(string join '|' $common_prefixes)')'
+    end
+    for pattern in $argv
+        if test -z "$pattern"
+            echo "Ripgrep patterns must be nonempty." >&2
+            return 2
+        end
+        set -a patterns -e "$pattern"
     end
 
     set -l branches (command git for-each-ref --sort=refname --format='%(refname:lstrip=2)' refs/heads/)
     or return
-    set -l matches (string join \n -- $branches | command rg --no-config --color=never -- "$argv[1]")
+    set -l matches (string join \n -- $branches | command rg --no-config --color=never $patterns)
     switch $status
         case 1
             echo "No matching local branches."
