@@ -30,6 +30,16 @@ Use `agent-browser` with an isolated named session. Its browser binaries, socket
 
 Screenshot, snapshot, PDF, and close operations are fine on any profile, including `--profile Default`. Run everything else on a named non-Default profile. Default can access Keychain-backed signed-in browser state, so use it for other commands only when the user's current request explicitly asks for that access. Never send browser data to another origin without explicit user authorization.
 
+#### terminal-browser
+
+`terminal-browser` is the go-to browser for showing Winnie a page inside the terminal: a dev server, a rendered HTML file, a GitHub or Linear page next to the conversation. It renders a real Chromium page in a pane and shares one profile signed in as Winnie. `agent-browser` stays the tool for any page an agent reads or drives itself.
+
+- Show a page by running `"$BROWSER" <url>`. In a Rex pane that opens a leaf browser pane beside the focused pane; elsewhere it opens `terminal-browser`. A bare port (`localhost:3000`) or a path to an HTML file works as the URL.
+- Open a page directly with `terminal-browser open <url> --split right` when `$BROWSER` isn't set. Without `--split` it takes over the current pane.
+- Leave every other `terminal-browser` command to Winnie, including `action`, `ls`, `config`, and `clear-browsing-data`. Driving her signed-in browser acts as her on every site she's logged in to.
+
+For anything not covered here, read `terminal-browser <command> --help`, then the [docs](https://terminal-browser.com) or the [repo](https://github.com/zenbu-labs/terminal-browser).
+
 #### Skills
 
 Manage external skills with `gh skill`: search, preview, list, install/add, and update are routine within the task, including user scope. Confirm before removing a skill or force-replacing one. Check the source before installing unfamiliar content; do not use the npm `skills` CLI, package-runner variants, or `rei`. Shared user skills live in `~/.agents/skills`, installed with `--agent universal --scope user`; own skills live in the dotfiles `skills/` tree and edits to a deployed one return there with `skillet save <name>`. Project-scoped skills may shadow global ones.
