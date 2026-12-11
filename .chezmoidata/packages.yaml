@@ -195,7 +195,6 @@ packages:
           - claude-code@latest
           - codex
           - crest-browser
-          - finicky
           - font-atkinson-hyperlegible-next
           - font-charter
           - font-cormorant
